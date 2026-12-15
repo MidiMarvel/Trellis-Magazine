@@ -94,15 +94,48 @@ img{display:block;max-width:100%}
 .rv{opacity:0;translate:0 24px;transition:opacity .7s,translate .7s}
 .rv.in{opacity:1;translate:0 0}
 #load{padding:80px 24px;text-align:center;font:500 18px var(--hd);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+#top{justify-content:space-between;gap:12px;padding:0 14px;cursor:pointer}
+#top .tlogo{height:100%;padding:10px 0;min-width:0}#top .tlogo img{height:100%;max-width:min(52vw,320px)}
+#top .tr{display:flex;align-items:center;gap:8px;cursor:default;flex:none}
+#top .seg{display:flex;background:var(--line);border-radius:999px;padding:3px}
+#top .seg button{color:var(--ink);height:36px;font:500 13px/1 var(--hd);letter-spacing:.06em;cursor:pointer}#top .seg button[aria-pressed=true]{background:var(--olive);color:var(--paper)}
+#top .seg button span{display:inline;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}#top #nEar span{font:500 13px/1 var(--hd);letter-spacing:.1em;color:var(--ink)}@media (max-width:620px){#top .seg button span{display:none}#top .seg button{padding:0 10px}}
+#top #nEar{height:42px;border:1px solid var(--line);border-radius:999px;padding:0 12px}
+.imark{display:flex;align-items:baseline;gap:3px;text-decoration:none;color:var(--olive);font:500 21px/1 var(--hd);text-transform:uppercase;letter-spacing:.03em;padding:0 10px 0 4px;margin-inline-end:4px;border-inline-end:1px solid var(--line);white-space:nowrap}
+.imark i{font:italic 500 24px/1 var(--sc);text-transform:none;color:var(--gold)}
+.jbtn{width:100%;max-width:420px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--sf);padding:0 10px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-width:0}
+.jbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jbtn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+#inav button.ib,#top button.ib{border:0;background:none;cursor:pointer}#inav button.ib:hover,#top button.ib:hover{background:var(--line)}#top #nEar{border:1px solid var(--line)}
+#nBm{position:relative}#nBm em{position:absolute;top:4px;right:2px;min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#2a2416;font:600 11px/17px var(--hd);font-style:normal;text-align:center;padding:0 4px}
+#nBm[aria-expanded=true],#nFont[aria-expanded=true],#nBm.on svg{color:var(--olive)}#nBm.on svg{fill:var(--gold)}
+.aa{font:600 19px/1 var(--sf);letter-spacing:0;text-transform:none}.aa small{font-size:13px}
+.dpanel{position:absolute;top:calc(100% + 8px);right:10px;width:min(420px,calc(100% - 20px));max-height:min(70vh,560px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px #0003;padding:10px 12px 14px;z-index:7;overscroll-behavior:contain}
+#jumpPanel{left:auto}
+.dpanel h4{margin:14px 6px 6px;font:500 12px/1.2 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.dpanel .ptop2{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 2px}.dpanel .ptop2 b{font:500 16px var(--hd);letter-spacing:.1em;text-transform:uppercase}
+.ji{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.ji:hover,.ji[aria-current=true]{background:var(--bg)}.ji[aria-current=true]{box-shadow:inset 3px 0 0 var(--olive)}
+.ji b{font:600 15px/1.3 var(--sf)}.ji small{grid-column:1;font-size:13px;color:var(--mute);line-height:1.2}
+.ji .pc{grid-row:1/3;grid-column:2;font:500 12px var(--hd);letter-spacing:.06em;color:var(--mute);text-align:end;min-width:38px}.ji .pc.done{color:var(--olive)}
+.ji .pb{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:5px}.ji .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--olive),var(--gold));border-radius:3px}
+.bmrow{display:flex;align-items:center;gap:4px}.bmrow .ji{flex:1}.bmx{border:0;background:none;width:38px;height:38px;border-radius:10px;color:var(--mute);font-size:18px;cursor:pointer}.bmx:hover{background:var(--bg);color:var(--ink)}
+.dempty{padding:14px 10px;color:var(--mute);font-size:15px;line-height:1.5;margin:0}
+.fpanel{width:240px;text-align:center;padding:16px}.ftitle{display:block;font:500 14px var(--hd);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:10px}.fbtn{width:64px;height:48px;border-radius:14px;border:1.5px solid var(--olive);background:none;color:var(--olive);font:600 20px var(--sf);cursor:pointer}.fbtn:hover{background:var(--olive);color:var(--paper)}.fbtn:disabled{opacity:.3;pointer-events:none}
+#fPct{font:600 18px var(--hd)}.freset{margin-top:10px;border:0;background:none;color:var(--mute);font:500 12px var(--hd);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:underline}
+.body{font-size:calc(17px * var(--fz,1))}.body li{font-size:calc(16px * var(--fz,1))}.body h2{font-size:calc(clamp(24px,4cqi,30px) * var(--fz,1))}
+.lang .bmk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.lang .bmk[aria-pressed=true] svg{fill:currentColor}
+@container (max-width:620px){.imark{font-size:17px;padding-inline-end:6px}.imark i{font-size:19px}#inav .ib{min-width:38px;padding:0 6px}#inav .pnx{display:none}.jbtn{font-size:14px;padding:0 6px 0 8px}}
+@container (max-width:420px){.imark{font-size:15px;padding:0 6px 0 2px;margin-inline-end:0}.imark i{font-size:17px}#inav{gap:0;padding:6px 6px}#inav .ib{min-width:34px;padding:0 4px}.jbtn{padding:0 4px 0 6px}}
+.lang{flex-wrap:wrap}
 </style>
-<div id="top"><a href="#cover" aria-label="Steele Creek Church, back to cover"><img class="lg-l" src="logo-olive.png" alt="Steele Creek Church"><img class="lg-d" src="logo-cream.png" alt="Steele Creek Church"></a></div>
-<header id="bar">
- <a class="mark" href="#cover"><i>the</i>Trellis</a>
+<div id="top"><a class="tlogo" href="#cover" aria-label="Steele Creek Church, back to cover"><img class="lg-l" src="logo-olive.png" alt="Steele Creek Church"><img class="lg-d" src="logo-cream.png" alt="Steele Creek Church"></a><div class="tr">
   <div class="seg" role="group" aria-label="Choose view">
   <button id="vDesk" aria-pressed="true" title="Desktop view"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/></svg><span>Desktop</span></button>
   <button id="vMob" aria-pressed="false" title="Mobile view"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Mobile</span></button>
  </div>
-</header>
+ <button class="ib" id="nEar" aria-label="Language and audio" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span class="lc" id="lc">EN</span></button>
+</div></div>
 
 <style>
 /* cover */
@@ -136,12 +169,12 @@ img{display:block;max-width:100%}
 .wtile .wi svg{width:42px;height:42px;fill:none;stroke:var(--olive);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .wtile .wt{flex:1;text-align:start}
 .wtile small{display:block;font:500 12px/1.2 var(--hd);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.wtile b{display:block;margin-top:4px;font:italic 600 clamp(34px,5.4cqi,46px)/1 var(--sc);color:var(--olive)}
+.wtile b{display:block;margin-top:6px;font:500 clamp(24px,4cqi,32px)/1.1 var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--olive)}
 .wtile .go{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--olive);border:1px solid var(--line);transition:background .3s,color .3s}
 .wtile .go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .wtile:hover .go{background:var(--olive);color:var(--paper)}
 .wtile .wi svg.grapes{stroke:none;color:var(--olive);width:54px;height:54px}
-.ftile{margin-top:44px}.ftile+.wtile,.wtile+.wtile{margin-top:18px}.ftile .fsub{display:block;font:italic 500 18px/1.2 var(--sc);color:var(--brown);margin-top:2px}
+.ftile{margin-top:44px}.ftile+.wtile,.wtile+.wtile{margin-top:18px}  .ftile .fsub{display:block;font:400 16px/1.3 var(--sf);color:var(--brown);margin-top:2px}
 .fwrap{padding-top:36px}
 .fcta{margin:22px 0 0}
 .fjump{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.fjump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--olive);font:500 14px var(--hd);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--olive)}.fjump a:hover{background:var(--olive);color:var(--paper)}
@@ -182,13 +215,18 @@ img{display:block;max-width:100%}
 .stat span{font-size:14px;line-height:1.35;display:block;margin-top:6px;color:#d9d2bf}
 </style>
 <main id="stage" class="desk"><div id="device"><div id="app"><nav id="inav" aria-label="Magazine">
+ <a class="imark" href="#cover" aria-label="The Trellis home"><i>the</i>Trellis</a>
  <a href="#cover" class="ib" id="nHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-6h3v6H18V9.5"/></svg><span>Home</span></a>
  <a href="#contents" class="ib" id="nCon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
  <a href="#photos" class="ib" id="nPh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5 4 3.5 2.5-2 4 3.5"/></svg><span>Photos</span></a>
- <label class="jump"><span class="sr">Jump to a story</span><select id="jump"><option value="">Jump to</option></select></label>
+ <div class="jump"><button class="jbtn" id="jumpBtn" aria-expanded="false" aria-controls="jumpPanel"><span id="jumpLab">Jump to</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
  <span class="pnx"><a href="#cover" class="ib" id="nPrev" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></a><a href="#cover" class="ib" id="nNext" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></a></span>
- <button class="ib" id="nEar" aria-label="Language and audio" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span class="lc" id="lc">EN</span></button>
+ <button class="ib" id="nBm" aria-label="Bookmarks" aria-expanded="false" aria-controls="bmPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.6 6.5 20.5z"/></svg><span id="bmLab">Bookmarks</span><em id="bmCount" hidden></em></button>
+ <button class="ib" id="nFont" aria-label="Text size" aria-expanded="false" aria-controls="fontPanel"><b class="aa">A<small>A</small></b></button>
  <div id="prog"></div>
+ <div class="dpanel" id="jumpPanel" hidden></div>
+ <div class="dpanel" id="bmPanel" hidden></div>
+ <div class="dpanel fpanel" id="fontPanel" hidden><b class="ftitle" id="fTitle">Text size</b><div class="frow"><button class="fbtn" id="fMinus" aria-label="Smaller text">A−</button><span id="fPct">100%</span><button class="fbtn" id="fPlus" aria-label="Larger text">A+</button></div><button class="freset" id="fReset">Reset</button></div>
  <div id="player" hidden role="dialog" aria-label="Language and audio">
   <div class="ptop"><b>Language &amp; audio</b><button class="ib" id="pClose" aria-label="Close player">✕</button></div>
   <p class="plab">Read and listen in</p><div class="seg2" id="pLang" role="group" aria-label="Magazine language"><button data-l="en" aria-pressed="true">English</button><button data-l="es" aria-pressed="false">Español</button></div>
@@ -397,37 +435,44 @@ const initial=a=>a.title.replace(/[^A-Za-z]/g,'')[0];
 const initials=n=>n.split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join('');
 function card(a){
   const c=SC[a.sec],f=lead(a);
-  const p=f?`<div class="pic">${pic(f,1)}<span class="pg">P. ${a.pg}</span></div>`:`<div class="pic no" style="--c:${c}" data-l="${esc(initial(a))}"><span class="pg">P. ${a.pg}</span></div>`;
+  const p=f?`<div class="pic">${pic(f,1)}<span class="pg">${tr('P.','Pág.')} ${a.pg}</span></div>`:`<div class="pic no" style="--c:${c}" data-l="${esc(initial(a))}"><span class="pg">${tr('P.','Pág.')} ${a.pg}</span></div>`;
   return `<a class="card rv" href="#${a.id}">${p}<div class="tx"><h3>${esc(lang==='es'&&a.title_es?a.title_es:a.title)}</h3><p>${esc(a.author)}</p></div></a>`;
 }
 function sections(list){
   const secs=[...new Set(A.map(a=>a.sec))];
-  const out=secs.map(s=>{const l=list.filter(a=>a.sec===s);return l.length?`<section class="sec wrap"><h2>${esc(s)}</h2><div class="grid">${l.map(card).join('')}</div></section>`:''}).join('');
-  return out||'<p class="wrap empty">No articles match that search.</p>';
+  const out=secs.map(s=>{const l=list.filter(a=>a.sec===s);return l.length?`<section class="sec wrap"><h2>${esc(secL(s))}</h2><div class="grid">${l.map(card).join('')}</div></section>`:''}).join('');
+  return out||`<p class="wrap empty">${tr('No articles match that search.','Ningún artículo coincide con la búsqueda.')}</p>`;
 }
-const BUILD='261215.1325';
-const foot=`<footer class="foot"><a href="#cover" aria-label="Back to the home page"><b>Steele Creek Church</b><p>The Trellis · Issue 05 · December 2026</p></a></footer>`;
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let PROG=LS('trellis-prog',{}),BMS=LS('trellis-bm',[]),FZ=LS('trellis-fz',1),progT;
+const ES=()=>lang==='es',tr=(e,x)=>ES()?x:e;
+const SECES={'Campuses and congregations':'Campus y congregaciones','Care and worship':'Cuidado y adoración','Every generation':'Cada generación','Neighborhoods and nations':'Vecindarios y naciones','Prayer, hope and fellowship':'Oración, esperanza y comunión','The Fruit of Our Vision':'El fruto de nuestra visión'};
+const secL=s=>ES()&&SECES[s]?SECES[s]:s;
+const BUILD='261215.1411';
+const foot=()=>`<footer class="foot"><a href="#cover" aria-label="${tr('Back to the home page','Volver al inicio')}"><b>Steele Creek Church</b><p>${tr('The Trellis · Issue 05 · December 2026','The Trellis · Número 05 · Diciembre de 2026')}</p></a></footer>`;
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
 
 /* cover */
 const COV={id:'cover',title:'The cover',author:'Issue 05',pg:1,img:['001-000']};
 function allPics(){const o=[];[COV,...A].forEach(a=>a.img.forEach(f=>o.push({f,a,k:o.length})));return o}
-const capOf=a=>`${a.title} · Page ${a.pg}`;
+const tl=a=>ES()&&a.title_es?a.title_es:(a.id==='cover'?tr('The cover','La portada'):a.title);
+const capOf=a=>`${tl(a)} · ${tr('Page','Página')} ${a.pg}`;
 function cover(){
-  const stats=[[31,'','years of ministry'],[60,'+','nations in our church family'],[4,'','local campuses'],[89,'+','new covenant members in 2026'],[40,'+','baptisms in 2026'],[18,'+','babies dedicated in 2026'],[5.1,'M','total income, Sept 2025 to Aug 2026','$'],[1.05,'M','to missions, care, compassion and housing','$'],[20.6,'%','of income to missions and care (goal: 15%)',''],[10,'K+','every month to mission partners','$'],[4,'','temporary housing apartments','']];
+  const stats=ES()?[[31,'','años de ministerio'],[60,'+','naciones en nuestra familia de la iglesia'],[4,'','campus locales'],[89,'+','nuevos miembros del pacto en 2026'],[40,'+','bautismos en 2026'],[18,'+','bebés presentados en 2026'],[5.1,'M','ingresos totales, sept. 2025 a ago. 2026','$'],[1.05,'M','a misiones, cuidado, compasión y vivienda','$'],[20.6,'%','de los ingresos a misiones y cuidado (meta: 15%)',''],[10,'K+','al mes para socios misioneros','$'],[4,'','apartamentos de vivienda temporal','']]
+   :[[31,'','years of ministry'],[60,'+','nations in our church family'],[4,'','local campuses'],[89,'+','new covenant members in 2026'],[40,'+','baptisms in 2026'],[18,'+','babies dedicated in 2026'],[5.1,'M','total income, Sept 2025 to Aug 2026','$'],[1.05,'M','to missions, care, compassion and housing','$'],[20.6,'%','of income to missions and care (goal: 15%)',''],[10,'K+','every month to mission partners','$'],[4,'','temporary housing apartments','']];
   view.innerHTML=`<section class="cov"><div class="wrap">
-   <div class="cimg"><img src="img/001-000.jpg" style="${fp('001-000')}" alt="Golden autumn leaves and grapes on a vine"></div>
+   <div class="cimg"><img src="img/001-000.jpg" style="${fp('001-000')}" alt="${tr('Golden autumn leaves and grapes on a vine','Hojas doradas de otoño y uvas en una vid')}"></div>
    <div class="ctx">
-   <div class="kick">5th anniversary edition</div>
+   <div class="kick">${tr('5th anniversary edition','Edición del 5.º aniversario')}</div>
    <div class="word"><i>the</i><b>Trellis</b></div>
-   <p class="tag">Changing seasons, unchanging God</p>
-   <p class="issue">December 2026 · Issue 05</p>
-   <blockquote class="verse">“There is a time for everything, and a season for every activity under the heavens.”<cite>Ecclesiastes 3:1</cite></blockquote>
-   <div class="btns"><a class="btn f" href="#${A[0].id}">Start reading</a><a class="btn" href="#contents">Contents</a></div>
+   <p class="tag">${tr('Changing seasons, unchanging God','Las estaciones cambian, Dios no cambia')}</p>
+   <p class="issue">${tr('December 2026 · Issue 05','Diciembre de 2026 · Número 05')}</p>
+   <blockquote class="verse">${tr('“There is a time for everything, and a season for every activity under the heavens.”<cite>Ecclesiastes 3:1</cite>','“Para todas las cosas hay sazón, y todo lo que se quiere debajo del cielo tiene su tiempo.”<cite>Eclesiastés 3:1 (RV 1909)</cite>')}</blockquote>
+   <div class="btns"><a class="btn f" href="#${A[0].id}">${tr('Start reading','Comenzar a leer')}</a><a class="btn" href="#contents">${tr('Contents','Contenido')}</a></div>
    </div></div></section>
-  <section class="stats"><h2 class="bynum">By the Numbers</h2><div class="wrap">${stats.map(s=>{const p=s[3]!==undefined?s[3]:'';return `<div class="stat rv"><b data-n="${s[0]}" data-p="${p}" data-s="${s[1]}">${p}0${s[1]}</b><span>${s[2]}</span></div>`}).join('')}<p class="bynote"><a href="#annual-report">Read the Annual Report ›</a></p></div></section>
-  <section class="wrap"><a class="wtile ftile rv" href="#facts"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="grapes"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.4V3.6c0-.9.5-1.6 1.3-2"/><path d="M12.6 4.2c1.3-1.7 3.6-2.1 5.4-1.2-.7 2-2.8 3.1-4.9 2.7"/></g><g fill="currentColor" stroke="var(--bg)" stroke-width=".9"><circle cx="9" cy="8.8" r="2.4"/><circle cx="15" cy="8.8" r="2.4"/><circle cx="6.6" cy="12.6" r="2.2"/><circle cx="17.4" cy="12.6" r="2.2"/><circle cx="12" cy="11.8" r="2.4"/><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></g></svg></span><span class="wt"><b>Trellis Tidbits</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="#writers"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span><span class="wt"><small>Meet the people behind this issue</small><b>The Writers</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="The-Trellis-December-2026.pdf" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdf"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span class="wt"><small>The full magazine · 47 single pages</small><b>Download The Trellis</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></section>
-  ${foot.replace('</a></footer>',`<span class="bstamp" aria-hidden="true">${BUILD}</span></a></footer>`)}`;
+  <section class="stats"><h2 class="bynum">${tr('By the Numbers','En cifras')}</h2><div class="wrap">${stats.map(s=>{const p=s[3]!==undefined?s[3]:'';return `<div class="stat rv"><b data-n="${s[0]}" data-p="${p}" data-s="${s[1]}">${p}0${s[1]}</b><span>${s[2]}</span></div>`}).join('')}<p class="bynote"><a href="#annual-report">${tr('Read the Annual Report ›','Leer el informe anual ›')}</a></p></div></section>
+  <section class="wrap"><a class="wtile ftile rv" href="#facts"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="grapes"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.4V3.6c0-.9.5-1.6 1.3-2"/><path d="M12.6 4.2c1.3-1.7 3.6-2.1 5.4-1.2-.7 2-2.8 3.1-4.9 2.7"/></g><g fill="currentColor" stroke="var(--bg)" stroke-width=".9"><circle cx="9" cy="8.8" r="2.4"/><circle cx="15" cy="8.8" r="2.4"/><circle cx="6.6" cy="12.6" r="2.2"/><circle cx="17.4" cy="12.6" r="2.2"/><circle cx="12" cy="11.8" r="2.4"/><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></g></svg></span><span class="wt"><b>${tr('Trellis Tidbits','Curiosidades de The Trellis')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="#writers"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span><span class="wt"><small>${tr('Meet the people behind this issue','Conozca a quienes hicieron este número')}</small><b>${tr('The Writers','Los escritores')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="The-Trellis-December-2026.pdf" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdf"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span class="wt"><small>${tr('The full magazine · 47 single pages','La revista completa · 47 páginas')}</small><b>${tr('Download The Trellis','Descargar The Trellis')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></section>
+  ${foot().replace('</a></footer>',`<span class="bstamp" aria-hidden="true">${BUILD}</span></a></footer>`)}`;
 }
 const FACTS=[
  {t:'From here to the nations',a:'to-the-nations',by:'Pastor Kelvin Smith',stats:[[31,'','','years of ministry'],[60,'','+','nations in our church family']],rows:[
@@ -548,26 +593,26 @@ function factsPage(){
   view.innerHTML=`<section class="wrap fwrap"><h1 class="vt">Trellis Tidbits</h1><p class="fint">Interesting facts about the ministries of Steele Creek Church.</p>
   <div class="fjump"><a href="#" data-to="fmag">From the magazine</a><a href="#" data-to="fmore">More interesting facts</a></div>
   <div class="fgrp" id="fmag"><h2>From the magazine</h2><p>Drawn from the articles in this issue. Tap a story link to read more.</p></div>${mag.map(sec).join('')}
-  <div class="fgrp" id="fmore"><h2>More interesting facts</h2><p>More about the life and ministry of Steele Creek Church.</p></div>${more.map(sec).join('')}</section>${foot}`;
+  <div class="fgrp" id="fmore"><h2>More interesting facts</h2><p>More about the life and ministry of Steele Creek Church.</p></div>${more.map(sec).join('')}</section>${foot()}`;
   view.querySelectorAll('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#'+a.dataset.to).scrollIntoView({behavior:'smooth'})});
 }
 function writersPage(){
-  view.innerHTML=`<section class="wrap" style="padding-top:36px"><h1 class="vt">The Writers</h1><p style="margin:6px 0 0;color:var(--mute)">The pastors, staff and ministry leaders who wrote this issue. Tap a writer to read their story.</p>
+  view.innerHTML=`<section class="wrap" style="padding-top:36px"><h1 class="vt">${tr('The Writers','Los escritores')}</h1><p style="margin:6px 0 0;color:var(--mute)">${tr('The pastors, staff and ministry leaders who wrote this issue. Tap a writer to read their story.','Los pastores, el personal y los líderes ministeriales que escribieron este número. Toque a un escritor para leer su artículo.')}</p>
   <div class="wgrid">${W.map(w=>{const arts=A.filter(a=>a.author===w.author);return `<a class="wr rv" href="#${arts[0]?.id||'contents'}"><span class="av" data-i="${esc(initials(w.name))}">${w.photo?`<img class="${w.fit||''}" src="${esc(w.photo)}" alt="">`:''}</span><b>${esc(w.name)}</b><small>${esc(w.title||'')}</small><em>${arts.map(a=>esc(lang==='es'&&a.title_es?a.title_es:a.title)).join(' · ')}</em></a>`}).join('')}</div>
-  <div class="site"><a class="btn f" href="https://www.steelecreek.org" target="_blank" rel="noopener">${GLOBE}Visit steelecreek.org</a><a class="btn" href="https://www.steelecreek.org/team" target="_blank" rel="noopener">Meet the Steele Creek team</a></div></section>${foot}`;
+  <div class="site"><a class="btn f" href="https://www.steelecreek.org" target="_blank" rel="noopener">${GLOBE}${tr('Visit steelecreek.org','Visite steelecreek.org')}</a><a class="btn" href="https://www.steelecreek.org/team" target="_blank" rel="noopener">${tr('Meet the Steele Creek team','Conozca al equipo de Steele Creek')}</a></div></section>${foot()}`;
 }
 function photos(){
   const P=allPics();
-  const groups=[COV,...A].filter(a=>a.img.length).map(a=>`<section class="pgrp"><div class="ph"><h2>${esc(a.title)}</h2><p>${esc(a.author)} · ${a.img.length} photo${a.img.length>1?'s':''}</p><a class="phlink" href="#${a.id}">${a.id==='cover'?'Back to the cover':'Read the article'} ›</a></div><div class="masonry">${P.filter(p=>p.a===a).map(p=>`<button class="rv" data-all="${p.k}" aria-label="View photo full size">${pic(p.f)}<span class="cap">${esc(capOf(a))}</span></button>`).join('')}</div></section>`).join('');
-  view.innerHTML=`<section class="wrap" style="padding-top:36px"><h1 class="vt">Photos</h1><p style="margin:6px 0 0;color:var(--mute)">All ${P.length} photos from this issue, grouped by story. Tap any photo to see it full size.</p>${groups}</section>${foot}`;
+  const groups=[COV,...A].filter(a=>a.img.length).map(a=>`<section class="pgrp"><div class="ph"><h2>${esc(tl(a))}</h2><p>${esc(a.id==='cover'?tr('Issue 05','Número 05'):a.author)} · ${a.img.length} ${a.img.length>1?tr('photos','fotos'):tr('photo','foto')}</p><a class="phlink" href="#${a.id}">${a.id==='cover'?tr('Back to the cover','Volver a la portada'):tr('Read the article','Leer el artículo')} ›</a></div><div class="masonry">${P.filter(p=>p.a===a).map(p=>`<button class="rv" data-all="${p.k}" aria-label="${tr('View photo full size','Ver la foto en tamaño completo')}">${pic(p.f)}<span class="cap">${esc(capOf(a))}</span></button>`).join('')}</div></section>`).join('');
+  view.innerHTML=`<section class="wrap" style="padding-top:36px"><h1 class="vt">${tr('Photos','Fotos')}</h1><p style="margin:6px 0 0;color:var(--mute)">${tr(`All ${P.length} photos from this issue, grouped by story. Tap any photo to see it full size.`,`Las ${P.length} fotos de este número, agrupadas por artículo. Toque cualquier foto para verla en tamaño completo.`)}</p>${groups}</section>${foot()}`;
   gal=P.map(p=>im(p.f));galInfo=P.map(p=>p.a);view.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>openLb(+b.dataset.all));
 }
 function contents(){
   view.innerHTML=`<section class="intro"><div class="wrap"><div><h1 class="vt">The Trellis</h1>
-  <p>The Trellis is the annual magazine of Steele Creek Church. In a vineyard, it is the most essential tool of the vinedresser, guiding the vine off the ground and into the fresh air and sunshine it needs to thrive. By elevating the vine, the trellis protects its fruit and promotes healthy growth. The vision for this magazine is to display God’s glory by elevating the fruit of His church.</p></div>
+  <p>${tr('The Trellis is the annual magazine of Steele Creek Church. In a vineyard, it is the most essential tool of the vinedresser, guiding the vine off the ground and into the fresh air and sunshine it needs to thrive. By elevating the vine, the trellis protects its fruit and promotes healthy growth. The vision for this magazine is to display God’s glory by elevating the fruit of His church.','The Trellis es la revista anual de Steele Creek Church. En un viñedo, el enrejado (trellis) es la herramienta más esencial del viñador: levanta la vid del suelo hacia el aire fresco y la luz del sol que necesita para prosperar. Al elevar la vid, el enrejado protege su fruto y promueve un crecimiento sano. La visión de esta revista es mostrar la gloria de Dios elevando el fruto de Su iglesia.')}</p></div>
   <div class="arch sm">${pic('002-001',0,0)}</div></div></section>
-  <section class="wrap" style="padding-top:30px"><h2 class="ct">Contents</h2><p style="margin:6px 0 0;color:var(--mute)">${A.length} stories from across Steele Creek Church</p>
-  <div class="search"><input id="q" type="search" placeholder="Search by title or author" aria-label="Search articles"></div></section><div id="res">${sections(A)}</div>${foot}`;
+  <section class="wrap" style="padding-top:30px"><h2 class="ct">${tr('Contents','Contenido')}</h2><p style="margin:6px 0 0;color:var(--mute)">${tr(`${A.length} stories from across Steele Creek Church`,`${A.length} artículos de toda Steele Creek Church`)}</p>
+  <div class="search"><input id="q" type="search" placeholder="${tr('Search by title or author','Buscar por título o autor')}" aria-label="${tr('Search articles','Buscar artículos')}"></div></section><div id="res">${sections(A)}</div>${foot()}`;
   $('#q').oninput=e=>{const q=e.target.value.toLowerCase();$('#res').innerHTML=sections(A.filter(a=>(a.title+' '+a.author+' '+(a.sub||'')+' '+(a.title_es||'')).toLowerCase().includes(q)));reveal()};
 }
 
@@ -633,14 +678,14 @@ function article(a){
   const rest=a.img.slice(a.img.length>1?2:1);
   const nav=(x,cls,lbl)=>{if(!x)return'<span></span>';const g=lead(x);return `<a class="${cls}" href="#${x.id}" style="--c:${SC[x.sec]}">${g?pic(g,1):'<span class="sw"></span>'}<span><small>${lbl}</small><b>${esc(lang==='es'&&x.title_es?x.title_es:x.title)}</b></span><span class="arr">${cls==='pv'?'‹':'›'}</span></a>`};
   view.innerHTML=`<article style="--c:${c}">
-   <header class="ah"><div class="wrap"><div class="txt"><div class="kick">${esc(a.sec)}</div><h1 data-b="-1">${esc(title)}</h1>${sub?`<p class="sub">${esc(sub)}</p>`:''}<p class="by">${esc(a.author)}</p><div class="pg">${L?'Página':'Page'} ${a.pg}</div>
-   <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!L}">English</button><button data-lang="es" aria-pressed="${L}">Español</button><button class="lis" id="aListen" aria-label="Listen to this article">${EAR}<span>${L?'Escuchar':'Listen'}</span></button></div></div>${hero}</div></header>
+   <header class="ah"><div class="wrap"><div class="txt"><div class="kick">${esc(secL(a.sec))}</div><h1 data-b="-1">${esc(title)}</h1>${sub?`<p class="sub">${esc(sub)}</p>`:''}<p class="by">${esc(a.author)}</p><div class="pg">${L?'Página':'Page'} ${a.pg}</div>
+   <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!L}">English</button><button data-lang="es" aria-pressed="${L}">Español</button><button class="lis" id="aListen" aria-label="Listen to this article">${EAR}<span>${L?'Escuchar':'Listen'}</span></button><button class="lis bmk" id="aBm" aria-pressed="${BMS.includes(a.id)}" aria-label="${L?'Guardar este artículo en marcadores':'Bookmark this article'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.6 6.5 20.5z"/></svg><span>${BMS.includes(a.id)?(L?'Guardado':'Saved'):(L?'Guardar':'Bookmark')}</span></button></div></div>${hero}</div></header>
    <div class="body">${bodyHTML(a,L?a.blocks_es:a.blocks,L)}</div>
    ${rest.length?`<section class="gal"><h2>${a.special?'Fruit across the campuses':'From the story'}</h2><div class="strip" id="strip">${rest.map(f=>`<button data-gi="${a.img.indexOf(f)}" aria-label="View photo larger"><img loading="lazy" src="${im(f)}" alt=""></button>`).join('')}</div>${rest.length>2?'<div class="gnav"><button class="rb" id="sp" aria-label="Scroll photos left">‹</button><button class="rb" id="sn" aria-label="Scroll photos right">›</button></div>':''}</section>`:''}
    ${media(a,L)}
-   <nav class="wrap pn" aria-label="More stories">${nav(p,'pv',L?'Artículo anterior':'Previous article')}${nav(n,'nx',L?'Siguiente artículo':'Next article')}</nav></article>${foot}`;
+   <nav class="wrap pn" aria-label="More stories">${nav(p,'pv',L?'Artículo anterior':'Previous article')}${nav(n,'nx',L?'Siguiente artículo':'Next article')}</nav></article>${foot()}`;
   view.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);if(P.on)P.start(a,0)});
-  $('#aListen').onclick=()=>{openPlayer(true);P.start(a,0)};
+  $('#aBm').onclick=()=>toggleBm(a.id);$('#aListen').onclick=()=>{openPlayer(true);P.start(a,0)};
   view.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>openLb(+b.dataset.gi));
   view.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>openLb(1));
   const hi=view.querySelector('.ah .arch img');if(hi&&a.img.length){hi.style.cursor='zoom-in';hi.onclick=()=>openLb(0)}
@@ -680,9 +725,9 @@ const P={on:false,a:null,q:[],k:0,rate:1,
     $('#pBy').textContent=a?a.author:'';$('#pBar').style.width=this.q.length?(this.k/this.q.length*100)+'%':'0';
     $('#nEar').classList.toggle('live',this.on)}
 };
-function syncLangBtns(){const lc=$('#lc');if(lc)lc.textContent=lang.toUpperCase();document.querySelectorAll('#pLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
+function syncLangBtns(){[['#vDesk','Desktop','Escritorio'],['#vMob','Mobile','Móvil'],['#nHome','Home','Inicio'],['#nCon','Contents','Contenido'],['#nPh','Photos','Fotos']].forEach(([q,e,x])=>{const el=document.querySelector(q+' span');if(el)el.textContent=tr(e,x)});const lc=$('#lc');if(lc)lc.textContent=lang.toUpperCase();document.querySelectorAll('#pLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
 function openPlayer(show){const pl=$('#player');pl.hidden=show===undefined?!pl.hidden:!show;$('#nEar').setAttribute('aria-expanded',!pl.hidden);if(!pl.hidden)P.ui()}
-$('#nEar').onclick=()=>openPlayer();
+$('#nEar').onclick=e=>{e.stopPropagation();closePanels();openPlayer()};
 $('#pClose').onclick=()=>openPlayer(false);
 $('#pPlay').onclick=()=>P.toggle();
 $('#pNext').onclick=()=>P.next();$('#pPrev').onclick=()=>P.prev();
@@ -739,8 +784,9 @@ app.addEventListener('scroll',()=>{const m=app.scrollHeight-app.clientHeight;$('
 
 document.addEventListener('click',e=>{if(e.target.closest('.foot a')&&(!location.hash||location.hash==='#cover')){e.preventDefault();app.scrollTo({top:0,behavior:'smooth'})}});
 document.addEventListener('click',e=>{const b=e.target.closest('.vposter');if(!b)return;const d=document.createElement('div');d.className='vbox';d.innerHTML=`<iframe src="https://player.vimeo.com/video/${b.dataset.vid}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&playsinline=1" title="${b.getAttribute('aria-label')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;b.replaceWith(d)});
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('.tr'))return;const bar=t.closest('#top');if(!bar)return;e.preventDefault();if(!location.hash||location.hash==='#cover'){app.scrollTo({top:0,behavior:'smooth'})}else location.hash='cover'});
 /* routing */
-function fillJump(){const sel=$('#jump'),v=sel.value;const secs=[...new Set(A.map(a=>a.sec))];sel.innerHTML=`<option value="">${lang==='es'?'Ir a':'Jump to'}</option>`+secs.map(s=>`<optgroup label="${esc(s)}">${A.filter(a=>a.sec===s).map(a=>`<option value="${a.id}">${esc(lang==='es'&&a.title_es?a.title_es:a.title)} / ${esc(a.author.replace(/^(Pastor|Elder)\s+/,''))}</option>`).join('')}</optgroup>`).join('');sel.value=v}
+function fillJumpOld(){const sel=$('#jump'),v=sel.value;const secs=[...new Set(A.map(a=>a.sec))];sel.innerHTML=`<option value="">${lang==='es'?'Ir a':'Jump to'}</option>`+secs.map(s=>`<optgroup label="${esc(secL(s))}">${A.filter(a=>a.sec===s).map(a=>`<option value="${a.id}">${esc(lang==='es'&&a.title_es?a.title_es:a.title)} / ${esc(a.author.replace(/^(Pastor|Elder)\s+/,''))}</option>`).join('')}</optgroup>`).join('');sel.value=v}
 function route(){
   const h=location.hash.slice(1)||'cover',a=A.find(x=>x.id===h);
   if(lb.open)lb.close();
@@ -755,7 +801,7 @@ function route(){
 function navState(h,a){
   const i=a?A.indexOf(a):-1;
   [['nHome','cover'],['nCon','contents'],['nPh','photos']].forEach(([id,k])=>{const e=$('#'+id);h===k?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current')});
-  $('#jump').value=a?a.id:'';
+  $('#jumpLab').textContent=a?(lang==='es'&&a.title_es?a.title_es:a.title):tr('Jump to','Ir a');
   const p=i>0?A[i-1].id:i===0?'cover':null,n=i>=0?A[i+1]?.id:A[0]?.id;
   $('.pnx').hidden=i<0;
   const set=(el,t)=>{el.href='#'+(t||'cover');el.setAttribute('aria-disabled',!t)};set($('#nPrev'),p);set($('#nNext'),n);
@@ -774,7 +820,25 @@ const j=u=>fetch(u).then(r=>r.json());
 Promise.all([j('articles.json'),j('writers.json').catch(()=>[]),j('focus.json').catch(()=>({}))]).then(([d,w,f])=>{A=d;W=w;F=f;
   try{const l=localStorage.getItem('trellis-lang');if(l==='es'){lang='es';document.documentElement.lang='es';syncLangBtns()}}catch(e){}
   fillJump();
-  $('#jump').onchange=e=>{if(e.target.value)location.hash=e.target.value};
+  /* reading progress, bookmarks, text size */
+function ttl(a){return lang==='es'&&a.title_es?a.title_es:a.title}function who(a){return a.author.replace(/^(Pastor|Elder)\s+/,'')}
+function jItem(a){const v=Math.round(PROG[a.id]||0);return `<a class="ji" href="#${a.id}"${cur===a?' aria-current="true"':''}><b>${esc(ttl(a))}</b><span class="pc${v>=100?' done':''}">${v>=100?tr('Read ✓','Leído ✓'):v?v+'%':''}</span><small>${esc(who(a))}</small><span class="pb"><i style="width:${v}%"></i></span></a>`}
+function fillJump(){const secs=[...new Set(A.map(a=>a.sec))],done=A.filter(a=>(PROG[a.id]||0)>=100).length;
+  $('#jumpPanel').innerHTML=`<div class="ptop2"><b>${tr('Jump to','Ir a')}</b><small style="color:var(--mute)">${tr(`${done} of ${A.length} read`,`${done} de ${A.length} leídos`)}</small></div>`+secs.map(s=>`<h4>${esc(secL(s))}</h4>${A.filter(a=>a.sec===s).map(jItem).join('')}`).join('');
+  $('#jumpLab').textContent=cur?ttl(cur):tr('Jump to','Ir a');fillBm()}
+function fillBm(){BMS=BMS.filter(id=>A.some(a=>a.id===id));const c=$('#bmCount');c.hidden=!BMS.length;c.textContent=BMS.length;$('#nBm').classList.toggle('on',BMS.length>0);
+  $('#bmLab').textContent=tr('Bookmarks','Marcadores');
+  $('#bmPanel').innerHTML=`<div class="ptop2"><b>${tr('Bookmarks','Marcadores')}</b></div>`+(BMS.length?BMS.map(id=>{const a=A.find(x=>x.id===id);return `<div class="bmrow">${jItem(a)}<button class="bmx" data-un="${id}" aria-label="${tr('Remove bookmark','Quitar marcador')}">✕</button></div>`}).join(''):`<p class="dempty">${tr('No bookmarks yet. Tap the bookmark button on any article to save it here.','Aún no hay marcadores. Toque el botón de marcador en cualquier artículo para guardarlo aquí.')}</p>`)}
+function toggleBm(id){BMS=BMS.includes(id)?BMS.filter(x=>x!==id):[...BMS,id];SV('trellis-bm',BMS);fillBm();const b=$('#aBm');if(b&&cur&&cur.id===id){const on=BMS.includes(id);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?tr('Saved','Guardado'):tr('Bookmark','Guardar')}}
+function setFz(v){FZ=Math.min(1.5,Math.max(.85,Math.round(v*100)/100));app.style.setProperty('--fz',FZ);SV('trellis-fz',FZ);$('#fPct').textContent=Math.round(FZ*100)+'%';$('#fMinus').disabled=FZ<=.85;$('#fPlus').disabled=FZ>=1.5;$('#fTitle').textContent=tr('Text size','Tamaño del texto');$('#fReset').textContent=tr('Reset','Restablecer')}
+var PANELS={jumpBtn:'jumpPanel',nBm:'bmPanel',nFont:'fontPanel'};
+function closePanels(except){Object.entries(PANELS).forEach(([b,p])=>{if(p!==except){$('#'+p).hidden=true;$('#'+b).setAttribute('aria-expanded',false)}})}
+Object.entries(PANELS).forEach(([b,p])=>$('#'+b).onclick=e=>{e.stopPropagation();const pl=$('#player');if(pl&&!pl.hidden)$('#pClose').click();const el=$('#'+p),open=el.hidden;closePanels(p);if(p==='jumpPanel'||p==='bmPanel')fillJump();if(p==='fontPanel')setFz(FZ);el.hidden=!open;$('#'+b).setAttribute('aria-expanded',open);if(open&&p==='jumpPanel'){const c=el.querySelector('[aria-current=true]');c&&c.scrollIntoView({block:'center'})}});
+document.addEventListener('click',e=>{if(e.target.closest('.dpanel a')){closePanels();return}const un=e.target.closest('[data-un]');if(un){e.stopPropagation();toggleBm(un.dataset.un);return}if(!e.target.closest('.dpanel'))closePanels()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanels()});
+$('#fMinus').onclick=()=>setFz(FZ-.1);$('#fPlus').onclick=()=>setFz(FZ+.1);$('#fReset').onclick=()=>setFz(1);
+app.addEventListener('scroll',()=>{if(!cur)return;const m=app.scrollHeight-app.clientHeight;if(m<=0)return;let v=app.scrollTop/m*100;if(v>96)v=100;if(v>(PROG[cur.id]||0)){PROG[cur.id]=Math.round(v);clearTimeout(progT);progT=setTimeout(()=>SV('trellis-prog',PROG),400)}},{passive:true});
+setFz(FZ);Object.assign(window,{toggleBm,fillJump,fillBm,setFz,jItem,ttl,who,closePanels});
   route()}).catch(()=>{view.innerHTML='<p id="load">The issue could not be loaded. Please refresh.</p>'});
 }
 </script>
