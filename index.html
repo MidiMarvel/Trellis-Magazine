@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trellis</title>
+<meta name="description" content="Changing seasons, unchanging God">
+<meta property="og:title" content="The Trellis">
+<meta property="og:description" content="Changing seasons, unchanging God">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Trellis">
+<meta name="twitter:description" content="Changing seasons, unchanging God">
+<meta name="twitter:image" content="og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4eee3,#17190f);--paper:light-dark(#fbf8f1,#20231a);--ink:light-dark(#26281d,#ece6d6);--mute:light-dark(#6b6a58,#a9a58f);--olive:light-dark(#555d3c,#9aa476);--deep:#3d4329;--gold:#b8925a;--brown:#94602e;--line:light-dark(#e2d9c6,#33372a);--hd:'Oswald','Arial Narrow','Roboto Condensed',sans-serif-condensed,sans-serif;--sc:'Cormorant Garamond',Garamond,Georgia,serif;--sf:'Lora',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sf);overflow:hidden}
+h1,h2,h3{font-family:var(--hd);font-weight:500;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{height:64px;display:flex;align-items:center;justify-content:center;background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:6}
+#top a{display:flex;align-items:center;gap:10px;text-decoration:none;height:100%;padding:8px 0}
+#top img{height:100%;width:auto;max-width:86vw;object-fit:contain}#top .lg-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #top .lg-l{display:none}:root:not([data-theme=light]) #top .lg-d{display:block}}
+:root[data-theme=dark] #top .lg-l{display:none}:root[data-theme=dark] #top .lg-d{display:block}
+#top span{font:500 22px/1 var(--hd);letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+#bar{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--deep);color:#f4eee3;position:relative;z-index:5}
+#bar .mark{font:500 22px/1 var(--hd);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;display:flex;align-items:baseline;gap:4px;margin-inline-end:auto}
+#bar .mark i{font:italic 500 26px/1 var(--sc);text-transform:none;color:var(--gold)}
+#bar nav{display:flex;gap:4px}
+#bar nav a{font:500 14px/1 var(--hd);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:10px 10px;border-radius:8px}
+#bar nav a:hover{background:#ffffff1a}
+.seg{display:flex;background:#00000033;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--hd);text-transform:uppercase;letter-spacing:.06em;color:#e9e2d0}
+.seg button[aria-pressed=true]{background:var(--gold);color:#22251a}
+.seg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(max-width:560px){#bar nav{display:none}.seg button span{display:none}.seg button{padding:0 12px}}
+#stage{height:calc(100% - 120px);display:grid;place-items:center;position:relative;overflow:hidden}
+#stage.mob{background:radial-gradient(circle at 20% 20%,#b8925a55,transparent 50%),radial-gradient(circle at 80% 90%,#555d3c88,transparent 55%),var(--deep)}
+#stage.mob::before{content:"TRELLIS";position:absolute;font:700 clamp(120px,22vw,360px)/1 var(--hd);color:#ffffff0d;letter-spacing:.02em;pointer-events:none}
+#device{width:100%;height:100%;position:relative;container-type:inline-size;background:var(--bg);overflow:hidden;transform-origin:top left}
+#stage.mob #device{width:min(400px,calc(100vw - 32px));height:min(840px,calc(100% - 40px));border-radius:46px;border:11px solid #121410;box-shadow:0 30px 80px #0008,0 0 0 2px #3c4031}
+#stage.mob #device::before{content:"";position:absolute;top:8px;left:50%;translate:-50% 0;width:96px;height:26px;border-radius:20px;background:#121410;z-index:10}
+@media(max-width:520px){#stage.mob #device{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}#stage.mob #device::before{display:none}}
+#app{height:100%;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;overscroll-behavior:contain}
+#stage.mob #device{padding-top:30px;background:var(--paper)}
+@media(max-width:520px){#stage.mob #device{padding-top:0}}
+#inav{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:4px;padding:6px 10px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ib{display:inline-flex;align-items:center;gap:6px;height:44px;min-width:44px;justify-content:center;padding:0 10px;border-radius:12px;text-decoration:none;font:500 13px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.ib:hover{background:var(--line)}.ib[aria-current=page]{background:var(--olive);color:var(--paper)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib[aria-disabled=true]{opacity:.3;pointer-events:none}
+.jump{flex:1;display:flex;margin-inline-start:4px}.jump select{width:100%;max-width:420px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--sf);padding:0 10px}
+.pnx{display:flex}.pnx[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container (max-width:620px){.ib span{display:none}.ib{padding:0 8px}}
+#nEar{border:0;background:none;gap:6px;padding:0 12px}#nEar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}#nEar .lc{display:inline!important;font:500 13px/1 var(--hd);letter-spacing:.1em}#nEar:hover{background:var(--line)}#pClose{border:0;background:none;font-size:18px}#pClose:hover{background:var(--line)}
+#nEar[aria-expanded=true]{background:var(--olive);color:var(--paper)}
+#nEar.live{background:var(--gold);color:#22251a}
+#player{position:absolute;top:calc(100% + 8px);right:10px;width:min(340px,calc(100% - 20px));background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px #0003;padding:16px;z-index:6}
+#player[hidden]{display:none}
+.ptop{display:flex;align-items:center;justify-content:space-between}.ptop b{font:500 18px var(--hd);text-transform:uppercase;letter-spacing:.06em;color:var(--olive)}
+.seg2{display:flex;background:var(--bg);border-radius:999px;padding:3px;margin:10px 0}
+.seg2 button{flex:1;border:0;background:none;height:40px;border-radius:999px;font:500 14px var(--hd);letter-spacing:.08em;text-transform:uppercase}
+.seg2 button[aria-pressed=true]{background:var(--olive);color:var(--paper)}
+.plab{margin:12px 0 0;font:500 12px var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pnow{margin:4px 0 8px;font:500 17px/1.25 var(--hd);text-transform:uppercase}.pnow small{display:block;font:italic 500 24px/1.1 var(--sc);text-transform:none;color:var(--brown);margin-top:2px}
+.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.pctl{display:flex;align-items:center;gap:10px;margin-top:12px}
+.pctl .rb svg,.pp svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.pp{width:60px;height:60px;border-radius:50%;border:0;background:var(--olive);color:var(--paper);display:grid;place-items:center}
+.rate{margin-inline-start:auto;font:500 12px var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:6px}
+.rate select{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--sf)}
+.pmsg{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+#prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@container (min-width:760px){.wrap{padding:0 40px}}
+.rv{opacity:0;translate:0 24px;transition:opacity .7s,translate .7s}
+.rv.in{opacity:1;translate:0 0}
+#load{padding:80px 24px;text-align:center;font:500 18px var(--hd);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+</style>
+<div id="top"><a href="#cover" aria-label="Steele Creek Church, back to cover"><img class="lg-l" src="logo-olive.png" alt="Steele Creek Church"><img class="lg-d" src="logo-cream.png" alt="Steele Creek Church"></a></div>
+<header id="bar">
+ <a class="mark" href="#cover"><i>the</i>Trellis</a>
+  <div class="seg" role="group" aria-label="Choose view">
+  <button id="vDesk" aria-pressed="true" title="Desktop view"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/></svg><span>Desktop</span></button>
+  <button id="vMob" aria-pressed="false" title="Mobile view"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>Mobile</span></button>
+ </div>
+</header>
+
+<style>
+/* cover */
+.hero{position:relative;background:var(--paper);overflow:hidden}
+.hero .wrap{display:grid;gap:28px;padding-top:32px;padding-bottom:0}
+@container (min-width:760px){.hero .wrap{grid-template-columns:1.15fr .85fr;align-items:end;padding-top:40px}}
+.hero .kick{font:500 14px/1.3 var(--hd);text-transform:uppercase;letter-spacing:.18em;color:var(--gold)}
+.word{display:flex;align-items:flex-start;color:var(--olive);margin:6px 0 4px}
+.word i{font:italic 500 clamp(38px,8cqi,96px)/1 var(--sc);color:var(--gold);margin-inline-end:.04em;translate:0 .05em}
+.word b{font:700 clamp(60px,min(15cqi,170px),170px)/.82 var(--hd);white-space:nowrap;text-transform:uppercase;letter-spacing:-.01em}
+.lede{font:500 clamp(19px,2.6cqi,24px)/1.35 var(--sf);font-style:italic;color:var(--ink);margin:16px 0 0;max-width:34ch}
+.tag{font:500 clamp(18px,3.6cqi,28px)/1.2 var(--hd);text-transform:uppercase;letter-spacing:.06em;color:var(--brown);margin:14px 0 6px}
+.issue{font-size:15px;color:var(--mute);margin:0}
+.verse{margin:26px 0;padding-inline-start:18px;border-inline-start:3px solid var(--gold);font:italic 19px/1.5 var(--sf);max-width:30ch}
+.verse cite{display:block;font:500 13px var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:8px;font-style:normal}
+.btns{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1 var(--hd);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;border:2px solid var(--olive)}
+.btn.f{background:var(--olive);color:var(--paper)}
+.arch{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:.86}
+.arch::before{content:"";position:absolute;inset:6% -7% -2% 9%;background:var(--gold);border-radius:999px 999px 0 0}
+.arch img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 0 0;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{object-position:60% 40%;scale:1.03}}
+.cov{background:var(--paper)}.cov .wrap{padding-top:24px;padding-bottom:36px;max-width:1000px;text-align:center}
+.cimg{position:relative;margin:0 auto;width:min(100%,820px);height:clamp(230px,38cqi,420px)}
+.cimg::before{content:"";position:absolute;inset:14px -12px -12px 14px;background:var(--gold);border-radius:999px 999px 18px 18px}
+.cimg img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 18px 18px;animation:kb 18s ease-in-out infinite alternate}
+.ctx{padding-top:30px}.cov .kick{font:500 14px/1.3 var(--hd);text-transform:uppercase;letter-spacing:.18em;color:var(--gold)}.ctx .word{justify-content:center}.ctx .lede,.ctx .verse{margin-inline:auto}.ctx .verse{text-align:start}.ctx .btns{justify-content:center;padding-bottom:0}
+.wtile{display:flex;align-items:center;gap:22px;margin:52px auto 0;max-width:640px;padding:20px 26px;border-radius:28px;background:var(--paper);color:var(--ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);box-shadow:0 1px 0 #fff8 inset,0 18px 40px #3d43291a;transition:translate .3s,box-shadow .3s}
+.wtile:hover{translate:0 -3px;box-shadow:0 24px 50px #3d43292b}
+.wtile .wi{width:78px;height:78px;flex:none;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;background:var(--bg)}
+.wtile .wi svg{width:42px;height:42px;fill:none;stroke:var(--olive);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wtile .wt{flex:1;text-align:start}
+.wtile small{display:block;font:500 12px/1.2 var(--hd);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.wtile b{display:block;margin-top:4px;font:italic 600 clamp(34px,5.4cqi,46px)/1 var(--sc);color:var(--olive)}
+.wtile .go{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--olive);border:1px solid var(--line);transition:background .3s,color .3s}
+.wtile .go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wtile:hover .go{background:var(--olive);color:var(--paper)}
+.wtile .wi svg.grapes{stroke:none;color:var(--olive);width:54px;height:54px}
+.ftile{margin-top:44px}.ftile+.wtile,.wtile+.wtile{margin-top:18px}.ftile .fsub{display:block;font:italic 500 18px/1.2 var(--sc);color:var(--brown);margin-top:2px}
+.fwrap{padding-top:36px}
+.fcta{margin:22px 0 0}
+.fjump{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.fjump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--olive);font:500 14px var(--hd);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--olive)}.fjump a:hover{background:var(--olive);color:var(--paper)}
+.fgrp{margin-top:44px;padding:26px 0 4px;border-top:2px solid var(--gold);scroll-margin-top:70px}.fgrp h2{font-size:clamp(30px,5.5cqi,46px);color:var(--brown)}.fgrp p{margin:6px 0 0;color:var(--mute)}
+.ftl b{white-space:nowrap}.fint{color:var(--mute);margin:6px 0 10px;max-width:60ch}
+.fsec{margin-top:30px;background:var(--paper);border-radius:26px;padding:24px 22px;border-top:5px solid var(--gold);transition-delay:calc(var(--d)*.08s)}
+@container (min-width:760px){.fsec{padding:30px 34px}}
+.fhead h2{font-size:clamp(24px,4cqi,32px);color:var(--olive)}.fhead p{margin:4px 0 0;font:italic 500 20px/1.3 var(--sc);color:var(--brown)}
+.fsrc{display:inline-block;font:500 12px/1.4 var(--hd);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;margin-inline-start:6px}.fsrc:hover{text-decoration:underline}
+.fstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px;margin-top:18px}
+.fst{background:var(--bg);border-radius:18px;padding:16px}.fnum{display:block;font:700 clamp(32px,5.4cqi,46px)/1 var(--hd);color:var(--olive)}.fst span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--mute)}
+.fmoney{margin-top:16px}.fmoney small{font:500 12px var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}.fmoney .fnum{font-size:clamp(38px,7cqi,60px)}
+.fbars{display:grid;gap:10px;margin-top:14px}.fb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 52px;gap:10px;align-items:center;font-size:14px;line-height:1.3}
+.fb .bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.fb .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--olive),var(--gold));border-radius:7px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}.fb em{font:600 15px var(--hd);font-style:normal;text-align:end}
+@container (max-width:560px){.fb{grid-template-columns:minmax(0,1fr) 52px}.fb .bar{grid-column:1/-1;grid-row:2}}
+.frows{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.frows li{position:relative;padding:12px 14px 12px 40px;background:var(--bg);border-radius:14px;font-size:16px;line-height:1.5;opacity:0;translate:-14px 0;transition:opacity .5s,translate .5s}
+.frows li::before{content:"";position:absolute;left:16px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.fsec.in .frows li{opacity:1;translate:0 0}
+.fsec.in .frows li:nth-child(2){transition-delay:.12s}.fsec.in .frows li:nth-child(3){transition-delay:.24s}.fsec.in .frows li:nth-child(4){transition-delay:.36s}.fsec.in .frows li:nth-child(5){transition-delay:.48s}.fsec.in .frows li:nth-child(n+6){transition-delay:.6s}
+.fcamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.fcamp{position:relative;display:block;text-decoration:none;background:#3d4329;color:#fbf8f1;box-shadow:0 8px 22px #0002;border:1px solid #c9a56c66;border-radius:20px;padding:18px 18px 20px;transition:translate .3s}.fcamp:hover{translate:0 -4px}
+.fcamp .cn{position:absolute;top:14px;right:16px;font:700 34px/1 var(--hd);color:#c9a56c}
+.fcamp b{display:block;font:500 22px/1.1 var(--hd);text-transform:uppercase}.fcamp small{display:block;font:italic 600 19px var(--sc);color:#e8c78f;margin-top:2px}.fcamp p{margin:10px 0 0;font-size:15px;line-height:1.45}
+.ftl{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:3px solid var(--gold);display:grid;gap:14px}
+.ftl li{position:relative}.ftl li::before{content:"";position:absolute;left:-31px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--olive)}
+.ftl b{display:block;font:700 24px/1 var(--hd);color:var(--olive)}.ftl span{display:block;margin-top:4px;font-size:15px;line-height:1.45}
+
+@container (max-width:560px){.wtile{flex-direction:column;text-align:center;gap:12px;padding:26px 20px 22px}.wtile .wt{text-align:center}.wtile small{letter-spacing:.14em}.wtile b{font-size:40px}}
+.stats{background:var(--deep);color:#f1eadb}
+.stats .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;padding-top:36px;padding-bottom:36px}
+@container (min-width:760px){.stats .wrap{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.bynote{grid-column:1/-1;margin:6px 0 0;text-align:center;font-size:14px;color:#d9d2bf}.bynote a{color:var(--gold);font:500 13px var(--hd);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.bynum{text-align:center;color:var(--gold);font-size:clamp(26px,4cqi,34px);letter-spacing:.12em;padding-top:34px}
+.stats .wrap{padding-top:24px}
+.ctx .btns .btn{min-height:60px;padding:0 34px;font-size:18px;letter-spacing:.1em}
+.stat b{display:block;font:700 clamp(34px,6cqi,54px)/1 var(--hd);color:var(--gold)}
+.stat span{font-size:14px;line-height:1.35;display:block;margin-top:6px;color:#d9d2bf}
+</style>
+<main id="stage" class="desk"><div id="device"><div id="app"><nav id="inav" aria-label="Magazine">
+ <a href="#cover" class="ib" id="nHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-6h3v6H18V9.5"/></svg><span>Home</span></a>
+ <a href="#contents" class="ib" id="nCon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></a>
+ <a href="#photos" class="ib" id="nPh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5 4 3.5 2.5-2 4 3.5"/></svg><span>Photos</span></a>
+ <label class="jump"><span class="sr">Jump to a story</span><select id="jump"><option value="">Jump to</option></select></label>
+ <span class="pnx"><a href="#cover" class="ib" id="nPrev" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></a><a href="#cover" class="ib" id="nNext" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></a></span>
+ <button class="ib" id="nEar" aria-label="Language and audio" aria-expanded="false" aria-controls="player"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span class="lc" id="lc">EN</span></button>
+ <div id="prog"></div>
+ <div id="player" hidden role="dialog" aria-label="Language and audio">
+  <div class="ptop"><b>Language &amp; audio</b><button class="ib" id="pClose" aria-label="Close player">✕</button></div>
+  <p class="plab">Read and listen in</p><div class="seg2" id="pLang" role="group" aria-label="Magazine language"><button data-l="en" aria-pressed="true">English</button><button data-l="es" aria-pressed="false">Español</button></div>
+  <p class="plab">Voice</p><div class="seg2" id="pVoice" role="group" aria-label="Narrator voice"><button data-v="m" aria-pressed="true">Male</button><button data-v="f" aria-pressed="false">Female</button></div><p class="plab">Listen</p><p class="pnow"><span id="pNow"></span><small id="pBy"></small></p>
+  <div class="pbar"><i id="pBar"></i></div>
+  <div class="pctl"><button class="rb" id="pPrev" aria-label="Previous article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 9 12l9 7z"/></svg></button><button class="pp" id="pPlay" aria-label="Play"></button><button class="rb" id="pNext" aria-label="Next article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+  <label class="rate">Speed <select id="pRate"><option value=".85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select></label></div>
+  <p class="pmsg" id="pMsg">Plays each story aloud, then moves on to the next one.</p>
+ </div>
+</nav><div id="view"><p id="load">Opening the issue…</p></div></div></div></main>
+
+<style>
+/* contents */
+.sec{padding:44px 0 8px}
+.sec h2{font-size:clamp(26px,5cqi,40px);color:var(--olive);display:flex;align-items:center;gap:14px}
+.sec h2::after{content:"";flex:1;height:2px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:22px;margin-top:22px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 10px 30px #3d432914;transition:translate .25s,box-shadow .25s}
+.card:hover{translate:0 -4px;box-shadow:0 1px 0 var(--line),0 18px 40px #3d432926}
+.card .pic{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--c,var(--olive))}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:scale .5s}
+.card:hover .pic img{scale:1.05}
+.card .pic.no{display:grid;place-items:end center}
+.card .pic.no::before{content:"";width:62%;height:78%;border-radius:999px 999px 0 0;background:#ffffff26}
+.card .pic.no::after{content:attr(data-l);position:absolute;inset:0;display:grid;place-items:center;font:700 72px/1 var(--hd);color:#fffc;padding-top:16%}
+.card .pg{position:absolute;top:10px;left:10px;background:var(--paper);color:var(--ink);font:500 12px/1 var(--hd);letter-spacing:.1em;padding:6px 9px;border-radius:999px}
+.card .tx{padding:14px 16px 18px}
+.card h3{font-size:21px;color:var(--ink)}
+.card p{margin:6px 0 0;font:italic 500 26px/1 var(--sc);color:var(--brown)}
+.search{display:flex;margin-top:26px}
+.search input{flex:1;height:52px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:16px var(--sf);padding:0 22px}
+.empty{color:var(--mute);font-style:italic}
+.foot{margin-top:44px;background:#c9a56c;color:#2a2416;padding:16px 16px 18px;text-align:center}
+.foot b{font:600 18px/1.4 var(--hd);letter-spacing:.14em;text-transform:uppercase}
+.foot p{margin:4px 0 0;font-size:18px;font-weight:600;line-height:1.4}
+</style>
+
+<style>
+/* article */
+.ah{background:var(--c,var(--olive));color:#f6f0e3;position:relative;overflow:hidden}
+.ah .wrap{display:grid;gap:26px;padding-top:34px;padding-bottom:0}
+@container (min-width:760px){.ah .wrap{grid-template-columns:1fr 1fr;align-items:end;padding-top:56px;min-height:min(72vh,620px)}}
+.ah .txt{padding-bottom:24px}
+@container (min-width:760px){.ah .txt{padding-bottom:56px}}
+.ah .kick{font:500 13px/1.3 var(--hd);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.ah h1{font-size:clamp(38px,7.4cqi,76px);margin:12px 0 0}
+.ah .sub{font:italic 20px/1.4 var(--sf);margin:14px 0 0;opacity:.92}
+.ah .by{font:italic 500 clamp(32px,4.6cqi,44px)/1.1 var(--sc);margin:18px 0 0;color:#f3dcae}
+.ah .pg{font:500 13px var(--hd);letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-top:10px}
+.ah .arch{width:min(100%,430px)}
+.ah .arch::before{background:#ffffff33}
+.ah .arch.no{aspect-ratio:1}
+.ah .arch.no::after{content:attr(data-l);position:absolute;inset:6% -7% -2% 9%;display:grid;place-items:center;font:700 clamp(120px,24cqi,220px)/1 var(--hd);color:#ffffff40}
+.lang{display:flex;gap:6px;margin-top:20px}
+.lang button{border:2px solid #f6f0e3aa;background:none;color:#f6f0e3;height:40px;padding:0 16px;border-radius:999px;font:500 13px var(--hd);letter-spacing:.1em}
+.lang button[aria-pressed=true]{background:#f6f0e3;color:var(--c)}
+.body{max-width:700px;margin:0 auto;padding:44px 20px 10px}
+.body>p{margin:0 0 1.15em}
+.body>p:first-child::first-letter{float:left;font:700 4.3em/.8 var(--hd);color:var(--c,var(--olive));margin:.08em .1em 0 0}
+.body h2{font-size:clamp(24px,4cqi,30px);color:var(--c,var(--olive));margin:1.6em 0 .6em}
+.body ul{margin:0 0 1.3em;padding:0;list-style:none;display:grid;gap:10px}
+.body li{background:var(--paper);border-radius:14px;padding:12px 16px 12px 44px;position:relative;line-height:1.55;font-size:16px}
+.body li::before{content:"";position:absolute;left:18px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.body li b{font-weight:600}
+.scrip{margin:1.6em 0;padding:26px 26px 22px;background:var(--paper);border-radius:22px;font:italic 17px/1.6 var(--sf);border-top:6px solid var(--gold)}
+.scrip span{display:block}
+.scrip span:last-child{font:500 13px var(--hd);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mute);margin-top:12px}
+.pq{margin:2em -20px;padding:34px 28px;background:var(--c,var(--olive));color:#f6f0e3;font:italic 500 clamp(22px,3.6cqi,30px)/1.35 var(--sf);position:relative}
+@container (min-width:760px){.pq{margin:2.2em -90px;border-radius:26px;padding:44px 56px}}
+.pq::before{content:"“";position:absolute;top:-28px;left:18px;font:700 120px/1 var(--sf);color:var(--gold)}
+.pq cite{display:block;margin-top:14px;font:500 13px var(--hd);letter-spacing:.14em;text-transform:uppercase;font-style:normal;opacity:.85}
+.fig{margin:2em -20px}
+@container (min-width:760px){.fig{margin:2.2em -120px}}
+.fig button{border:0;padding:0;background:none;display:block;width:100%}
+.fig img{width:100%;max-height:560px;object-fit:cover}
+@container (min-width:760px){.fig img{border-radius:22px}}
+.gal{padding:30px 0 10px}
+.gal h2{font-size:24px;color:var(--c,var(--olive));text-align:center}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 20px 16px;scrollbar-width:thin}
+.strip button{flex:none;scroll-snap-align:center;border:0;padding:0;background:none;border-radius:18px;overflow:hidden;height:min(300px,58cqi)}
+.strip img{height:100%;width:auto;max-width:none;transition:scale .4s}
+.strip button:hover img{scale:1.04}
+.gnav{display:flex;justify-content:center;gap:10px}
+.rb{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;font-size:22px}
+.pn{display:grid;gap:16px;padding:30px 0 0}
+@container (min-width:760px){.pn{grid-template-columns:1fr 1fr}}
+.pn a{display:flex;gap:16px;align-items:center;text-decoration:none;background:var(--paper);border-radius:20px;padding:12px;min-height:96px}
+.pn a.nx{flex-direction:row-reverse;text-align:end}
+.pn a>span:nth-child(2){flex:1}.arr{flex:none;width:48px;height:48px;border-radius:50%;background:var(--c,var(--olive));color:#fff;display:grid;place-items:center;font:500 30px/1 var(--hd)}
+.pn a.pv .arr{order:-1}.pn a.nx .arr{order:-1}
+.pn img,.pn .sw{width:84px;height:84px;border-radius:999px 999px 10px 10px;object-fit:cover;flex:none;background:var(--c)}
+.pn small{display:block;font:500 12px var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pn b{font:500 19px/1.15 var(--hd);text-transform:uppercase}
+</style>
+
+<style>
+/* annual report */
+.fin{margin:1.6em -20px;padding:30px 20px;background:var(--paper);display:grid;gap:26px}
+@container (min-width:760px){.fin{margin:2em -120px;border-radius:26px;padding:40px;grid-template-columns:260px 1fr;align-items:center}}
+.fin .tot{grid-column:1/-1}
+.fin .tot small{font:500 13px var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.fin .tot b{display:block;font:700 clamp(40px,8cqi,68px)/1 var(--hd);color:var(--olive)}
+.fin svg{width:min(240px,70cqi);justify-self:center}
+.rows{display:grid;gap:14px}
+.row .t{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.3}
+.row .t b{font:500 16px var(--hd);letter-spacing:.04em;text-transform:uppercase}
+.row .t span{color:var(--mute);white-space:nowrap}
+.row .bar{height:12px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.row .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width 1.2s ease-out}
+.camps{display:grid;gap:14px;margin:0 0 1.4em}
+@container (min-width:620px){.camps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.camp{background:var(--paper);border-radius:18px;padding:18px;border-top:6px solid var(--gold)}
+.camp h3{font-size:20px;color:var(--olive)}
+.camp address{font-style:normal;font-size:14px;color:var(--mute);line-height:1.4;margin:4px 0 10px}
+.camp p{margin:8px 0 0;font-size:14px;line-height:1.4}
+.camp p b{display:block;font-weight:600}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px;margin-top:22px}
+@container (min-width:760px){.mosaic{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:170px}.mosaic button:nth-child(1),.mosaic button:nth-child(8){grid-column:span 2;grid-row:span 2}}
+.mosaic a,.masonry a,.masonry button{position:relative;display:block;text-decoration:none;border:0;padding:0;background:var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:scale .5s}
+.mosaic a:hover img,.masonry a:hover img{scale:1.04}
+.pgrp{padding-top:40px}
+.ph h2{font-size:clamp(22px,3.6cqi,30px);color:var(--olive)}
+.ph h2 a{text-decoration:none}
+.ph p{margin:4px 0 0;font:italic 500 24px/1.2 var(--sc);color:var(--brown)}
+.masonry{columns:2 160px;column-gap:10px;margin-top:16px}
+@container (min-width:760px){.masonry{columns:4 200px}}
+.masonry a,.masonry button{display:block;width:100%;margin:0 0 12px;break-inside:avoid;border:0;padding:0;text-align:start;cursor:zoom-in;color:inherit;font:inherit}
+.phlink{display:inline-block;margin-top:8px;font:500 13px var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);text-decoration:none}.phlink:hover{text-decoration:underline}
+.cap{display:block;padding:7px 10px 9px;font:500 12px/1.3 var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--paper)}
+.mosaic .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000a);color:#fff;padding:22px 10px 8px}
+.writers{background:var(--paper);margin-top:56px;padding-bottom:40px}.writers .sec{padding-top:44px}
+.wint{color:var(--mute);margin:8px 0 0}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:26px 18px;margin-top:26px}
+.wr{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;gap:4px}
+.av{width:min(116px,30cqi);height:min(116px,30cqi);border-radius:50%;overflow:hidden;background:var(--olive);display:grid;place-items:center;position:relative;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--gold);margin-bottom:8px}
+.av::before{content:attr(data-i);font:500 36px/1 var(--hd);color:var(--paper)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.5;transform-origin:50% 22%}.av img.full{scale:1}
+.wr b{font:500 18px/1.15 var(--hd);text-transform:uppercase;color:var(--ink)}
+.wr small{font:italic 500 22px/1.05 var(--sc);color:var(--brown)}
+.wr em{font-size:13px;line-height:1.35;color:var(--mute)}
+.wr:hover b{color:var(--olive);text-decoration:underline}
+.site{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}.site svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.intro{background:var(--paper)}.intro .wrap{display:grid;gap:24px;padding-top:36px;padding-bottom:30px}
+@container (min-width:760px){.intro .wrap{grid-template-columns:1.4fr .6fr;align-items:center}}
+.intro p{font:italic 19px/1.65 var(--sf);max-width:60ch;margin:14px 0 0}
+.vt{font-size:clamp(40px,8cqi,72px);color:var(--olive)}.ct{font-size:clamp(28px,5cqi,42px);color:var(--olive)}
+.arch.sm{width:min(70%,260px)}
+.reading{background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:8px;box-shadow:0 0 0 8px color-mix(in srgb,var(--gold) 22%,transparent)}
+.lis{display:inline-flex;align-items:center;gap:6px}.lis svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.masonry img{width:100%;height:auto;max-height:460px;object-fit:cover;transition:scale .5s}
+dialog{border:0;padding:0;background:#0d0e09f2;width:100vw;height:100vh;max-width:none;max-height:none;color:#fff}
+dialog[open]{display:grid;place-items:center}
+dialog img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:8px}
+dialog .x{position:absolute;top:14px;right:14px}
+dialog .rb{background:#ffffff1f;border-color:#ffffff33;color:#fff}
+dialog .lbcap{position:absolute;bottom:78px;left:50%;translate:-50% 0;max-width:90vw;text-align:center;background:#000a;color:#f3dcae;padding:8px 16px;border-radius:999px;font:500 14px/1.3 var(--hd);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}dialog .lbcap:hover{background:#c9a56c;color:#22251a}
+dialog .lb{position:absolute;bottom:18px;left:50%;translate:-50% 0;display:flex;gap:12px;align-items:center;font:500 14px var(--hd);letter-spacing:.1em}
+</style>
+<dialog id="lbox" aria-label="Photo viewer"><img id="lbImg" alt=""><button class="rb x" id="lbX" aria-label="Close">✕</button><a id="lbCap" class="lbcap" href="#cover"></a><div class="lb"><button class="rb" id="lbP" aria-label="Previous photo">‹</button><span id="lbN"></span><button class="rb" id="lbN2" aria-label="Next photo">›</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SC={'The Fruit of Our Vision':'#555d3c','Campuses and congregations':'#9a7442','Care and worship':'#94602e','Every generation':'#6f7a4c','Prayer, hope and fellowship':'#8c5a3c','Neighborhoods and nations':'#3d4329'};
+const app=$('#app'),view=$('#view'),stage=$('#stage'),dev=$('#device');
+let A=[],W=[],F={},lang='en',gal=[],gi=0,cur=null;
+
+/* view mode */
+let mode;try{mode=localStorage.getItem('trellis-view')}catch(e){}
+if(!mode)mode=innerWidth<700?'mob':'desk';
+function fit(){
+  const narrow=mode==='desk'&&innerWidth<1000;
+  if(narrow){const Wd=1100,z=innerWidth/Wd;dev.style.width=Wd+'px';dev.style.height=(stage.clientHeight/z)+'px';dev.style.transform=`scale(${z})`;stage.style.placeItems='start'}
+  else{dev.style.width=dev.style.height=dev.style.transform='';stage.style.placeItems=''}
+}
+function setMode(m){mode=m;stage.className=m;$('#vDesk').setAttribute('aria-pressed',m==='desk');$('#vMob').setAttribute('aria-pressed',m==='mob');try{localStorage.setItem('trellis-view',m)}catch(e){}fit()}
+$('#vDesk').onclick=()=>setMode('desk');$('#vMob').onclick=()=>setMode('mob');
+addEventListener('resize',fit);setMode(mode);
+
+/* helpers */
+const im=(f,thumb)=>`${thumb?'t':'img'}/${f}.jpg`;
+const fp=f=>`object-position:${F[f]||'50% 50%'}`;
+const pic=(f,thumb,lazy=1)=>`<img ${lazy?'loading="lazy" ':''}src="${im(f,thumb)}" style="${fp(f)}" alt="">`;
+const lead=a=>a.thumb||a.img[0];
+const initial=a=>a.title.replace(/[^A-Za-z]/g,'')[0];
+const initials=n=>n.split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,2).join('');
+function card(a){
+  const c=SC[a.sec],f=lead(a);
+  const p=f?`<div class="pic">${pic(f,1)}<span class="pg">P. ${a.pg}</span></div>`:`<div class="pic no" style="--c:${c}" data-l="${esc(initial(a))}"><span class="pg">P. ${a.pg}</span></div>`;
+  return `<a class="card rv" href="#${a.id}">${p}<div class="tx"><h3>${esc(lang==='es'&&a.title_es?a.title_es:a.title)}</h3><p>${esc(a.author)}</p></div></a>`;
+}
+function sections(list){
+  const secs=[...new Set(A.map(a=>a.sec))];
+  const out=secs.map(s=>{const l=list.filter(a=>a.sec===s);return l.length?`<section class="sec wrap"><h2>${esc(s)}</h2><div class="grid">${l.map(card).join('')}</div></section>`:''}).join('');
+  return out||'<p class="wrap empty">No articles match that search.</p>';
+}
+const foot=`<footer class="foot"><b>Steele Creek Church</b><p>The Trellis · Issue 05 · December 2026</p></footer>`;
+const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
+
+/* cover */
+const COV={id:'cover',title:'The cover',author:'Issue 05',pg:1,img:['001-000']};
+function allPics(){const o=[];[COV,...A].forEach(a=>a.img.forEach(f=>o.push({f,a,k:o.length})));return o}
+const capOf=a=>`${a.title} · Page ${a.pg}`;
+function cover(){
+  const stats=[[31,'','years of ministry'],[60,'+','nations in our church family'],[4,'','local campuses'],[89,'+','new covenant members in 2026'],[40,'+','baptisms in 2026'],[18,'+','babies dedicated in 2026'],[5.1,'M','total income, Sept 2025 to Aug 2026','$'],[1.05,'M','to missions, care, compassion and housing','$'],[20.6,'%','of income to missions and care (goal: 15%)',''],[10,'K+','every month to mission partners','$'],[4,'','temporary housing apartments','']];
+  view.innerHTML=`<section class="cov"><div class="wrap">
+   <div class="cimg"><img src="img/001-000.jpg" style="${fp('001-000')}" alt="Golden autumn leaves and grapes on a vine"></div>
+   <div class="ctx">
+   <div class="kick">5th anniversary edition</div>
+   <div class="word"><i>the</i><b>Trellis</b></div>
+   <p class="tag">Changing seasons, unchanging God</p>
+   <p class="issue">December 2026 · Issue 05</p>
+   <blockquote class="verse">“There is a time for everything, and a season for every activity under the heavens.”<cite>Ecclesiastes 3:1</cite></blockquote>
+   <div class="btns"><a class="btn f" href="#${A[0].id}">Start reading</a><a class="btn" href="#contents">Contents</a></div>
+   </div></div></section>
+  <section class="stats"><h2 class="bynum">By the Numbers</h2><div class="wrap">${stats.map(s=>{const p=s[3]!==undefined?s[3]:'';return `<div class="stat rv"><b data-n="${s[0]}" data-p="${p}" data-s="${s[1]}">${p}0${s[1]}</b><span>${s[2]}</span></div>`}).join('')}<p class="bynote">Financial figures from the Annual Report by Pastor Jason Wilson. <a href="#annual-report">Read the report ›</a></p></div></section>
+  <section class="wrap"><a class="wtile ftile rv" href="#facts"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="grapes"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.4V3.6c0-.9.5-1.6 1.3-2"/><path d="M12.6 4.2c1.3-1.7 3.6-2.1 5.4-1.2-.7 2-2.8 3.1-4.9 2.7"/></g><g fill="currentColor" stroke="var(--bg)" stroke-width=".9"><circle cx="9" cy="8.8" r="2.4"/><circle cx="15" cy="8.8" r="2.4"/><circle cx="6.6" cy="12.6" r="2.2"/><circle cx="17.4" cy="12.6" r="2.2"/><circle cx="12" cy="11.8" r="2.4"/><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></g></svg></span><span class="wt"><b>Trellis Tidbits</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="#writers"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span><span class="wt"><small>Meet the people behind this issue</small><b>The Writers</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="The-Trellis-December-2026.pdf" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdf"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span class="wt"><small>The full magazine · 47 single pages</small><b>Download The Trellis</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></section>
+  ${foot}`;
+}
+const FACTS=[
+ {t:'From here to the nations',a:'to-the-nations',by:'Pastor Kelvin Smith',stats:[[31,'','','years of ministry'],[60,'','+','nations in our church family']],rows:[
+  'Walking the land where the church would take root, Pastor Kelvin sensed God place Matthew 16:18 on his heart: “Upon this rock I will build my church.”',
+  'What began on Arrowood Road now serves, encourages and equips churches and leaders around the world.',
+  'Under the elders’ guidance, the staff was restructured this year to support both the local and the global mission.']},
+ {t:'Embracing change',a:'embracing-change',by:'Pastor Brad Clarkson',stats:[[2,'','','new campuses in the past 18 months: Trinity and Lakeshore']],rows:[
+  'Pastor Cam Smith accepted the new Arrowood Campus Pastor role in June, freeing Pastor Kelvin and Pastor Brad to focus on the wider local and global mission.',
+  'Members are now organized by geography, so every member can be known and cared for by a Neighborhood Pastor and shepherding team.',
+  'Discipleship 2: Spiritual Gifts was piloted in one neighborhood this year, and classes expand into neighborhoods in 2027.',
+  'Healthy succession means older leaders “make space” generously and younger leaders “take space” gracefully.']},
+ {t:'Annual report',a:'annual-report',by:'Pastor Jason Wilson',money:5111983.51,bars:[['Personnel',49.6],['Missions, care, compassion and housing',20.6],['Ministry tools and administration',13.5],['Ministry implementation',11.5],['Remainder: savings, holdings, capital',4.8]],stats:[[20.6,'','%','given to missions and care (goal: 15%)'],[10000,'$','+','each month to mission partners'],[7500,'$','','in matching funds for first-time homebuyers'],[4,'','','temporary housing apartments']]},
+ {t:'A season of change at Arrowood',a:'season-of-change',by:'Pastor Cam Smith',stats:[[89,'','+','new covenant members'],[40,'','+','baptisms'],[18,'','+','babies dedicated']],rows:[
+  'A single yellow leaf falling on a morning jog became Pastor Cam’s word for the year: “the season is changing.”',
+  'The Mexico mission trip was Arrowood’s first non-youth trip in several years.',
+  'Neighborhood Ministry launched and Life Groups kept multiplying.']},
+ {t:'Our four campuses',camp:[
+  ['Arrowood','English and Spanish','season-of-change','Six gatherings every weekend: Sunday morning, Arabic and Latino congregations on Sunday, plus Saturday morning and Saturday night.'],
+  ['Eastfield','Huntersville','making-room','Added an 8:15 a.m. service on September 13 because the sanctuary, classrooms and parking were nearly full, even in summer.'],
+  ['Trinity Chapel','Next door to Arrowood','now-family','Once neighbors, now family: new floors, lighting, kitchen and sound, and both the seniors and the young adults now meet there.'],
+  ['Lakeshore','Denver, NC','new-beginnings','Fifteen acres on the western shore of Lake Norman, with soccer fields for a 275-family league and a dock for future lake ministry.']]},
+ {t:'More from our campuses',rows:[
+  ['making-room','Eastfield held its first Young Adult Conference and began partnering with Pastor Wilson Bosire in Kisii, Kenya, who cares for orphans with his wife.'],
+  ['making-room','Eastfield’s discipleship pathway asks one question: “What base are you on?”'],
+  ['now-family','Trinity Chapel’s 9:00 a.m. Sunday School is led by Roy and Dona Goforth.'],
+  ['new-beginnings','Lakeshore merged with Steele Creek Church in the summer of 2026. Before that, it was a Presbyterian church for over five decades.'],
+  ['unchanging-god','The Latino ministry sent mission teams to Colombia and Peru and a missionary family to Venezuela.'],
+  ['every-season','Saturday night kids learn the Bible on a retro Betty Lukens felt board.'],
+  ['anchored-in-faith','The Arabic congregation spent the year studying the foundational truths of Genesis.']]},
+ {t:'Worship',a:'many-cultures',by:'Pastor Tito Ramirez',stats:[[60,'','+','nations gathered to glorify Him']],rows:[
+  'On any Sunday you might hear a contemporary worship song, a traditional hymn or authentic African-American gospel.',
+  'Jason Thurman served on the Arrowood worship team for almost two decades before stepping into the worship leadership role at Trinity Chapel.',
+  'He built Trinity Chapel’s worship team from people who attend both the Trinity Chapel and Arrowood campuses.']},
+ {t:'The next generation',stats:[[19,'','','children on Little Arrows’ first day'],[22,'','','enrolled today'],[15,'','+','years of relationships in Guatemala'],[3.5,'','','hours of altar call at summer camp']],rows:[
+  ['gods-got-it','Nearly half of Little Arrows families come from outside the church, and every teacher came from the church family.'],
+  ['gods-got-it','Two preschoolers asked to sing “Jesus Loves Me” at karaoke on a cruise ship.'],
+  ['generation-transformed','This summer the youth renovated the high school girls’ dorms in Guatemala.'],
+  ['more-than-mondays','Young adults (now ages 18 to 30) meet for Sanctuary Nights, Rocking Chair Nights and Table Nights.']]},
+ {t:'Men’s Beach Trip',a:'brothers-watchman',by:'Pastor Jeremy Thomas',stats:[[12,'','','motorcycles: the largest group of riders yet'],[140,'','+','men registered for the most recent quarterly breakfast']],rows:[
+  'This year’s theme was “Watchmen,” from Ezekiel 33:7: watch yourself, watch God and watch others.',
+  'Pastor Kelvin calls the riders the “Heaven’s Angels.” Every year these bikers make the annual trek to the beach, and this year’s group was the largest yet. They even rode down Thursday instead of Friday to get more time together.',
+  'It rained most of the trip for the first time in memory, which pulled the men closer together and led to the first-ever ping-pong tournament at the retreat center’s new café.',
+  'In 2026 we added quarterly breakfasts for men, and over 140 men registered for the most recent one. Afterward, one group asked for a room to keep meeting.',
+  'Mark your calendar: the 2027 Men’s Beach Trip is April 29 to May 2.']},
+ {t:'Women’s UnLeash Conference',a:'still-blooming',by:'Tracey Pickard',stats:[[200,'','+','women registered']],rows:[
+  'The theme was “Bloomed with Grace, Built for War.”',
+  'It began with War Room watch parties in a theater, in neighborhoods and in Life Groups, bringing the Neighborhood Discipleship Model to life.',
+  'Karen Abercrombie, Miss Clara from the movie War Room, shared her personal journey.',
+  'Sessions covered the battlefield of the mind, purpose, influence and holy courage, and women surrendered burdens at the altar, trusting God with “The Next.”']},
+ {t:'Care and prayer',stats:[[40,'','+','people helped by the Inner Healing team in under 10 months']],rows:[
+  ['cost-of-caring','The housing ministry now partners with The Harvest Center of Charlotte for case management and mentoring.']]},
+ {t:'Hope Ministry',a:'hope-takes-root',by:'Monica Wilson',stats:[[25,'','','ministries at this year’s Hope Ministry Fair'],[12,'','','tables at the fair'],[10,'','+','years of Hope Ministry']],rows:[
+  'Hope Ministry is a network of support groups committed to meeting people in their times of greatest need.',
+  'It includes support groups such as GriefShare, Celebrate Recovery, War Room Prayer, DivorceCare and Blended Families, plus one-on-one mentors trained and overseen by deacons, care leaders and professional partners. Its outreach partners include Hope for the Homeless, Alongside Families, Changed Choices, Prison Ministry, House of Refuge and the Wellness Collaborative.',
+  'This year, the Hope Ministry Fair brought together 25 ministries at 12 tables.']},
+ {t:'To the nations',a:'global-mchargue',by:'Pastor Wade McHargue',stats:[[44,'','','graduates in Guinea-Bissau’s 16th class'],[435000,'','+','views of “Sinai the Holy Mountain”'],[2,'','','schools of about 100 children in Uganda']],rows:[
+  'Guinea-Bissau graduates finished three months of training with a four-day fast before being sent out to plant churches.',
+  'Three more classes graduated from the two discipleship schools in Nepal.']},
+ {t:'The Neighborhood Model',a:'neighborhood-model',by:'Pastor Brad Clarkson',rows:[
+  'Every member should be known, shown and grown in the love of Christ.',
+  'Covenant members are organized into neighborhoods, each a group of zip codes served by its own shepherding team.',
+  'Neighborhood pastors and elders give spiritual oversight, while deacons and group leaders build relationships, encourage discipleship and meet practical needs.',
+  'Neighborhoods gather for Meetups such as a hike, a pickleball game or coffee with friends.',
+  'The goal: every member knows someone knows their name, cares about their family and is there when life gets hard.',
+  '“Healthy Christians build healthy families, healthy families build healthy churches, and healthy churches change the world.”',
+  'Members are invited to lead or co-lead Life Groups, join a Triad and welcome newcomers in their neighborhood.']},
+ {t:'Living on Target',a:'global-clarkson',by:'Pastor Brad Clarkson',tl:[['1995','Steele Creek is planted as a house of prayer for all people.'],['2005','At a vision service the elders commit every resource to discipleship, and Pastor Kelvin writes Living on Target.'],['2023','Local and global expansion of the Living on Target movement.'],['2027','The goal: Arrowood and the local campuses become the proof of concept for the vision.']],rows:[
+  'Four foundations: loving and serving Christ, Home, Church and World.',
+  'Often when we teach the second foundation, loving and serving the home, conference attendees text family members and others to seek reconciliation. These text messages are happening during the session.',
+  'Pastors who embrace the vision can join the Living on Target Network.',
+  'Every flag in the lobby is the home country of someone who calls Steele Creek home.']},
+ {t:'Living on Target: Mozambique and beyond',a:'global-silva',by:'Pastor Joel Silva',stats:[[40,'','+','rural churches mentored by Pastor Francisco Simango'],[100,'','+','leaders at two conferences'],[4,'','','languages of Bibles distributed']],rows:[
+  'After 40 years of ministry, Pastor Joel and Renate are moving their base to Portugal to help plant SCC Lisbon.',
+  'Some Mozambican leaders traveled two days to reach the Living on Target conference in Beira.',
+  '“God does not retire His servants; He repositions them.”']}
+,
+ {g:'more',t:'Our story',tl:[['1995','Steele Creek Church is planted.'],['After two years','The first building on Sandy Porter Road is outgrown.'],['16 weeks','The church meets in an elementary school while the tent is being built.'],['The tents','The first structures on the Arrowood campus are the large tent and the small tent.'],['2005','The elders pray that God would maximize the property for His glory, and we add four services every weekend, including a Saturday night service, which last until the main sanctuary is completed.'],['2010','Pastor Kelvin publishes his book Living on Target.'],['2011','The main sanctuary is finished.'],['2020','The COVID pandemic challenges our church to return to its core value of discipleship, which in turn fuels a local and global discipleship movement.'],['2026','From that movement, over 1,000 pastors go through Living on Target training this year.']]},
+ {g:'more',t:'A church that looks like its neighborhood',rows:[
+  'Steele Creek Church is unique: its membership reflects the demographics of the community around the church.',
+  'We are a very culturally diverse church family.',
+  'On any Sunday, you will likely sit close to someone who has a different cultural background than your own.']},
+ {g:'more',t:'Leadership',stats:[[1,'','','year of vetting for every deacon and elder']],rows:[
+  'Every deacon and elder goes through a one-year vetting process, so every leader at the church is carefully examined.',
+  'Every year on Super Bowl Sunday, we bring our deacons and elders before the church to celebrate them.',
+  'A committed team of shepherding elders works directly with the neighborhood pastors to support Triads and Life Groups.',
+  'A talented and committed Women’s Council equips women to be disciple makers and plans midweek gatherings and other events for women.']},
+ {g:'more',t:'Worship and technical teams',rows:[
+  'The worship team brings together exceptionally talented musicians alongside musicians who are early in their development.',
+  'The technical teams are volunteers who have learned to master professional cameras, computers, projection, lighting and other equipment.',
+  'Several young people who trained on the technology at Steele Creek Church have gone on to careers in audio, video and lighting (AVL), driven by a passion that was inspired by serving the church.',
+  'The person running the lyrics on screen pays very close attention to the service, so the words are there when you need them.',
+  'The engineers behind the lighting and sound consoles have years of experience on technically demanding equipment. Next time you see them, offer them a kind word for their service.']},
+ {g:'more',t:'Serving every Sunday',rows:[
+  'A committed security team keeps a watchful eye over everything that happens on Sunday mornings.',
+  'Parking lot volunteers run the lot like clockwork.',
+  'Café volunteers work hard to provide great service every week.',
+  'Regular Café Connections after church bring people together, and the food is amazing.',
+  'Children’s ministry volunteers are committed to giving every child an experience that meets their young minds and inspires their faith in God.']},
+ {g:'more',t:'Festival of Nations',stats:[[40,'~','','tents, each celebrating a taste of one nation'],[4000,'','+','people at the last festival']],rows:[
+  'About every two years, Steele Creek Church hosts the Festival of Nations.',
+  'Close to 40 tents each celebrate a taste of one of the nations represented in the Steele Creek family.']},
+ {g:'more',t:'Living on Target around the world',stats:[[1000,'','+','pastors trained by the Living on Target Global team, March to November 2026'],[14,'','','languages Pastor Kelvin’s book Living on Target has been translated into']],rows:[
+  'This year alone, Living on Target has equipped pastors who are now teaching workshops to other pastors in their own regions.']},
+ {g:'more',t:'Get involved',tl:[['Step 1','Attend a Next Steps Connection.'],['Step 2','Take the Membership Class.'],['Step 3','Attend the New Members Group.'],['Step 4','Join a Life Group or a Triad.'],['Step 5','Sign up for all of the discipleship and Firm Foundation classes, and choose an area or a ministry to serve at the church.']],cta:['Get involved here','https://www.steelecreek.org/events']}
+];
+function factsPage(){
+  const art=id=>A.find(a=>a.id===id);
+  const link=id=>{const a=art(id);return a?`<a class="fsrc" href="#${id}">${esc(a.title)} · p. ${a.pg} ›</a>`:''};
+  const num=(n,p,s)=>`<b class="fnum" data-n="${n}" data-p="${p}" data-s="${s}">${p}0${s}</b>`;
+  const sec=(f,k)=>`<section class="fsec rv" style="--d:${k%2}"><div class="fhead"><h2>${esc(f.t)}</h2>${f.a?`<p>${esc(f.by)} ${link(f.a)}</p>`:''}</div>
+   ${f.money?`<div class="fmoney"><small>Total income, Sept 2025 to Aug 2026</small>${num(f.money,'$','')}</div><div class="fbars">${f.bars.map(b=>`<div class="fb"><span>${esc(b[0])}</span><div class="bar"><i data-w="${b[1]*2}"></i></div><em>${b[1]}%</em></div>`).join('')}</div>`:''}
+   ${f.stats?`<div class="fstats">${f.stats.map(x=>`<div class="fst">${num(x[0],x[1],x[2])}<span>${esc(x[3])}</span></div>`).join('')}</div>`:''}
+   ${f.camp?`<div class="fcamps">${f.camp.map((c,i)=>`<a class="fcamp" href="#${c[2]}"><span class="cn">${i+1}</span><b>${esc(c[0])}</b><small>${esc(c[1])}</small><p>${esc(c[3])}</p></a>`).join('')}</div>`:''}
+   ${f.tl?`<ol class="ftl">${f.tl.map(t=>`<li><b>${t[0]}</b><span>${esc(t[1])}</span></li>`).join('')}</ol>`:''}
+   ${f.cta?`<p class="fcta"><a class="btn f" href="${f.cta[1]}" target="_blank" rel="noopener">${esc(f.cta[0])} ›</a></p>`:''}
+   ${f.rows?`<ul class="frows">${f.rows.map(r=>Array.isArray(r)?`<li>${esc(r[1])} ${link(r[0])}</li>`:`<li>${esc(r)}</li>`).join('')}</ul>`:''}</section>`;
+  const mag=FACTS.filter(f=>f.g!=='more'),more=FACTS.filter(f=>f.g==='more');
+  view.innerHTML=`<section class="wrap fwrap"><h1 class="vt">Trellis Tidbits</h1><p class="fint">Interesting facts about the ministries of Steele Creek Church.</p>
+  <div class="fjump"><a href="#" data-to="fmag">From the magazine</a><a href="#" data-to="fmore">More interesting facts</a></div>
+  <div class="fgrp" id="fmag"><h2>From the magazine</h2><p>Drawn from the articles in this issue. Tap a story link to read more.</p></div>${mag.map(sec).join('')}
+  <div class="fgrp" id="fmore"><h2>More interesting facts</h2><p>More about the life and ministry of Steele Creek Church.</p></div>${more.map(sec).join('')}</section>${foot}`;
+  view.querySelectorAll('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#'+a.dataset.to).scrollIntoView({behavior:'smooth'})});
+}
+function writersPage(){
+  view.innerHTML=`<section class="wrap" style="padding-top:36px"><h1 class="vt">The Writers</h1><p style="margin:6px 0 0;color:var(--mute)">The pastors, staff and ministry leaders who wrote this issue. Tap a writer to read their story.</p>
+  <div class="wgrid">${W.map(w=>{const arts=A.filter(a=>a.author===w.author);return `<a class="wr rv" href="#${arts[0]?.id||'contents'}"><span class="av" data-i="${esc(initials(w.name))}">${w.photo?`<img class="${w.fit||''}" src="${esc(w.photo)}" alt="">`:''}</span><b>${esc(w.name)}</b><small>${esc(w.title||'')}</small><em>${arts.map(a=>esc(lang==='es'&&a.title_es?a.title_es:a.title)).join(' · ')}</em></a>`}).join('')}</div>
+  <div class="site"><a class="btn f" href="https://www.steelecreek.org" target="_blank" rel="noopener">${GLOBE}Visit steelecreek.org</a><a class="btn" href="https://www.steelecreek.org/team" target="_blank" rel="noopener">Meet the Steele Creek team</a></div></section>${foot}`;
+}
+function photos(){
+  const P=allPics();
+  const groups=[COV,...A].filter(a=>a.img.length).map(a=>`<section class="pgrp"><div class="ph"><h2>${esc(a.title)}</h2><p>${esc(a.author)} · ${a.img.length} photo${a.img.length>1?'s':''}</p><a class="phlink" href="#${a.id}">${a.id==='cover'?'Back to the cover':'Read the article'} ›</a></div><div class="masonry">${P.filter(p=>p.a===a).map(p=>`<button class="rv" data-all="${p.k}" aria-label="View photo full size">${pic(p.f)}<span class="cap">${esc(capOf(a))}</span></button>`).join('')}</div></section>`).join('');
+  view.innerHTML=`<section class="wrap" style="padding-top:36px"><h1 class="vt">Photos</h1><p style="margin:6px 0 0;color:var(--mute)">All ${P.length} photos from this issue, grouped by story. Tap any photo to see it full size.</p>${groups}</section>${foot}`;
+  gal=P.map(p=>im(p.f));galInfo=P.map(p=>p.a);view.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>openLb(+b.dataset.all));
+}
+function contents(){
+  view.innerHTML=`<section class="intro"><div class="wrap"><div><h1 class="vt">The Trellis</h1>
+  <p>The Trellis is the annual magazine of Steele Creek Church. In a vineyard, it is the most essential tool of the vinedresser, guiding the vine off the ground and into the fresh air and sunshine it needs to thrive. By elevating the vine, the trellis protects its fruit and promotes healthy growth. The vision for this magazine is to display God’s glory by elevating the fruit of His church.</p></div>
+  <div class="arch sm">${pic('002-001',0,0)}</div></div></section>
+  <section class="wrap" style="padding-top:30px"><h2 class="ct">Contents</h2><p style="margin:6px 0 0;color:var(--mute)">${A.length} stories from across Steele Creek Church</p>
+  <div class="search"><input id="q" type="search" placeholder="Search by title or author" aria-label="Search articles"></div></section><div id="res">${sections(A)}</div>${foot}`;
+  $('#q').oninput=e=>{const q=e.target.value.toLowerCase();$('#res').innerHTML=sections(A.filter(a=>(a.title+' '+a.author+' '+(a.sub||'')+' '+(a.title_es||'')).toLowerCase().includes(q)));reveal()};
+}
+
+/* article */
+function finance(L){
+  const cats=L?[['Personal',2533418.36,49.6,'#555d3c'],['Misiones, cuidado, compasión y vivienda',1054123.13,20.6,'#b8925a'],['Herramientas ministeriales y administración',692639.03,13.5,'#94602e'],['Implementación del ministerio',586984.97,11.5,'#8a9470'],['Remanente: ahorros, reservas, capital',244818.02,4.8,'#d8c7a3']]
+   :[['Personnel',2533418.36,49.6,'#555d3c'],['Missions, care, compassion and housing',1054123.13,20.6,'#b8925a'],['Ministry tools and administration',692639.03,13.5,'#94602e'],['Ministry implementation',586984.97,11.5,'#8a9470'],['Remainder: savings, holdings, capital',244818.02,4.8,'#d8c7a3']];
+  let a0=0;const R=80,C=2*Math.PI*R;
+  const arcs=cats.map(c=>{const len=C*c[2]/100,s=`<circle r="${R}" cx="100" cy="100" fill="none" stroke="${c[3]}" stroke-width="34" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-a0}" transform="rotate(-90 100 100)"><title>${esc(c[0])}: ${c[2]}%</title></circle>`;a0+=len;return s}).join('');
+  const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2});
+  const camps=[['Arrowood','1929 West Arrowood Road, Charlotte, NC 28217',[['Sunday Morning Congregation','Sundays 10:15am · Main Sanctuary'],['Arabic Congregation','Sundays 10:15am · Small Tent'],['Latino Congregation','Sundays 10:15am · Large Tent'],['Family Ministry','6 weeks to 12th grade, all Sunday morning congregations'],['Saturday Morning Congregation','Saturdays 11:00am · Small Tent'],['Saturday Night Congregation','Saturdays 5:30pm · Large Tent']]],['Eastfield','11800 Eastfield Road, Huntersville, NC 28078',[['Sunday Morning Congregation','Sundays 10:15am · Main Sanctuary']]],['Trinity Chapel','2009 West Arrowood Road, Charlotte, NC 28217',[['Sunday Morning Congregation','Sundays 10:15am · Main Sanctuary']]]];
+  return `<div class="fin rv"><div class="tot"><small>${L?'Ingresos totales, septiembre de 2025 a agosto de 2026':'Total income, September 2025 to August 2026'}</small><b>${usd(5111983.51)}</b></div>
+  <svg viewBox="0 0 200 200" role="img" aria-label="Spending by category">${arcs}<text x="100" y="96" text-anchor="middle" font-family="Oswald" font-size="30" font-weight="700" fill="currentColor">49.6%</text><text x="100" y="118" text-anchor="middle" font-family="Lora" font-size="11" fill="currentColor" opacity=".7">${L?'al personal':'to personnel'}</text></svg>
+  <div class="rows">${cats.map(c=>`<div class="row"><div class="t"><b>${esc(c[0])}</b><span>${usd(c[1])} · ${c[2]}%</span></div><div class="bar"><i style="background:${c[3]}" data-w="${c[2]*2}"></i></div></div>`).join('')}</div></div>
+  <h2>${L?'Nuestros campus':'Our campuses'}</h2><div class="camps">${camps.map(c=>`<div class="camp rv"><h3>${esc(c[0])}</h3><address>${esc(c[1])}</address>${c[2].map(g=>`<p><b>${esc(g[0])}</b>${esc(g[1])}</p>`).join('')}</div>`).join('')}</div>`;
+}
+function li(x,i){const m=x.match(/^([^:]{2,40}:)(.*)$/);return m?`<li data-b="${i}"><b>${esc(m[1])}</b>${esc(m[2])}</li>`:`<li data-b="${i}">${esc(x)}</li>`}
+function bodyHTML(a,blocks,L){
+  const ps=blocks.map((b,i)=>[b,i]).filter(([b])=>b.t==='p').map(([,i])=>i);
+  const q=L?a.quote_es:a.quote,ex=L?a.extra_es:(a.extra&&a.extra.q);
+  const qAt=q?ps[Math.floor(ps.length*.45)]:-1;
+  const fAt=a.img.length>1?ps[Math.max(1,Math.floor(ps.length*.22))]:-1;
+  const eAt=ex?ps[Math.floor(ps.length*.8)]:-1;
+  let h='',ul=[];
+  const flushUl=()=>{if(ul.length){h+=`<ul>${ul.join('')}</ul>`;ul=[]}};
+  blocks.forEach((b,i)=>{
+    if(b.t==='li'){ul.push(li(b.x,i));return}
+    flushUl();
+    if(b.t==='p')h+=`<p data-b="${i}">${esc(b.x)}</p>`;
+    else if(b.t==='h')h+=b.x==='SPECIAL'?finance(L):`<h2 data-b="${i}">${esc(b.x)}</h2>`;
+    else if(b.t==='verse')h+=`<blockquote class="scrip" data-b="${i}">${b.x.map(l=>`<span>${esc(l)}</span>`).join('')}</blockquote>`;
+    if(i===fAt)h+=`<figure class="fig rv"><button data-g="1" aria-label="View photo larger">${pic(a.img[1])}</button></figure>`;
+    if(i===qAt)h+=`<blockquote class="pq rv">${esc(q)}${a.cite?`<cite>${esc(a.cite)}</cite>`:''}</blockquote>`;
+    if(i===eAt)h+=`<blockquote class="pq rv">${esc(ex)}<cite>${esc(a.extra.c)}</cite></blockquote>`;
+  });
+  flushUl();return h;
+}
+const blocksOf=a=>lang==='es'&&a.blocks_es?a.blocks_es:a.blocks;
+function article(a){
+  const i=A.indexOf(a),c=SC[a.sec],p=A[i-1],n=A[i+1];
+  const L=lang==='es'&&!!a.blocks_es;
+  const title=L&&a.title_es?a.title_es:a.title,sub=L&&a.sub_es?a.sub_es:a.sub;
+  gal=a.img.map(f=>im(f));galInfo=a.img.map(()=>a);
+  const f=lead(a);
+  const hero=f?`<div class="arch">${pic(f,0,0)}</div>`:`<div class="arch no" data-l="${esc(initial(a))}"></div>`;
+  const rest=a.img.slice(a.img.length>1?2:1);
+  const nav=(x,cls,lbl)=>{if(!x)return'<span></span>';const g=lead(x);return `<a class="${cls}" href="#${x.id}" style="--c:${SC[x.sec]}">${g?pic(g,1):'<span class="sw"></span>'}<span><small>${lbl}</small><b>${esc(lang==='es'&&x.title_es?x.title_es:x.title)}</b></span><span class="arr">${cls==='pv'?'‹':'›'}</span></a>`};
+  view.innerHTML=`<article style="--c:${c}">
+   <header class="ah"><div class="wrap"><div class="txt"><div class="kick">${esc(a.sec)}</div><h1 data-b="-1">${esc(title)}</h1>${sub?`<p class="sub">${esc(sub)}</p>`:''}<p class="by">${esc(a.author)}</p><div class="pg">${L?'Página':'Page'} ${a.pg}</div>
+   <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!L}">English</button><button data-lang="es" aria-pressed="${L}">Español</button><button class="lis" id="aListen" aria-label="Listen to this article">${EAR}<span>${L?'Escuchar':'Listen'}</span></button></div></div>${hero}</div></header>
+   <div class="body">${bodyHTML(a,L?a.blocks_es:a.blocks,L)}</div>
+   ${rest.length?`<section class="gal"><h2>${a.special?'Fruit across the campuses':'From the story'}</h2><div class="strip" id="strip">${rest.map(f=>`<button data-gi="${a.img.indexOf(f)}" aria-label="View photo larger"><img loading="lazy" src="${im(f)}" alt=""></button>`).join('')}</div>${rest.length>2?'<div class="gnav"><button class="rb" id="sp" aria-label="Scroll photos left">‹</button><button class="rb" id="sn" aria-label="Scroll photos right">›</button></div>':''}</section>`:''}
+   <nav class="wrap pn" aria-label="More stories">${nav(p,'pv',L?'Artículo anterior':'Previous article')}${nav(n,'nx',L?'Siguiente artículo':'Next article')}</nav></article>${foot}`;
+  view.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);if(P.on)P.start(a,0)});
+  $('#aListen').onclick=()=>{openPlayer(true);P.start(a,0)};
+  view.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>openLb(+b.dataset.gi));
+  view.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>openLb(1));
+  const hi=view.querySelector('.ah .arch img');if(hi&&a.img.length){hi.style.cursor='zoom-in';hi.onclick=()=>openLb(0)}
+  const st=$('#strip');if($('#sp')){$('#sp').onclick=()=>st.scrollBy({left:-st.clientWidth*.8,behavior:'smooth'});$('#sn').onclick=()=>st.scrollBy({left:st.clientWidth*.8,behavior:'smooth'})}
+}
+function setLang(l){lang=l;document.documentElement.lang=l;syncLangBtns();fillJump();try{localStorage.setItem('trellis-lang',l)}catch(e){}const y=app.scrollTop;if(cur)article(cur);else route.again();reveal();app.scrollTop=y}
+
+/* listen player */
+const EAR=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>`;
+const syn=window.speechSynthesis;
+const P={on:false,a:null,q:[],k:0,rate:1,
+  voice(){if(!syn)return null;const vs=syn.getVoices(),want=lang==='es'?'es':'en';const m=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(want));
+    const pref=lang==='es'?/natural|google|paulina|m[oó]nica|sabina|helena|elvira|jorge/i:/natural|google|samantha|aria|jenny|daniel|karen|alex/i;
+    return m.find(v=>pref.test(v.name)&&/US|MX|419|ES|GB/i.test(v.lang))||m.find(v=>pref.test(v.name))||m[0]||null},
+  build(a){const L=lang==='es'&&a.blocks_es,q=[];const t=L&&a.title_es?a.title_es:a.title,s=L&&a.sub_es?a.sub_es:a.sub;
+    q.push({b:-1,t:`${t}. ${s?s+'. ':''}${L?'Por':'By'} ${a.author}.`});
+    (L?a.blocks_es:a.blocks).forEach((b,i)=>{if(b.t==='h'&&b.x==='SPECIAL')return;const txt=Array.isArray(b.x)?b.x.join('. '):b.x;
+      (txt.match(/[^.!?…]+[.!?…]*["”»)]*\s*/g)||[txt]).reduce((acc,s)=>{const l=acc[acc.length-1];if(l&&(l+s).length<220)acc[acc.length-1]=l+s;else acc.push(s);return acc},[]).forEach(c=>c.trim()&&q.push({b:i,t:c.trim()}))});
+    return q},
+  start(a,k){if(!syn){$('#pMsg').textContent='Audio is not supported in this browser.';return}
+    syn.cancel();this.on=true;this.a=a;this.q=this.build(a);this.k=k||0;
+    if(cur!==a){this.auto=true;location.hash=a.id;return}
+    this.speak();this.ui()},
+  speak(){if(!this.on)return;const it=this.q[this.k];if(!it){this.next();return}
+    const u=new SpeechSynthesisUtterance(it.t);u.lang=lang==='es'?'es-US':'en-US';const v=this.voice();if(v)u.voice=v;u.rate=this.rate;
+    u.onend=()=>{if(this.on&&this.q[this.k]===it){this.k++;this.speak()}};
+    u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled'&&this.on&&this.q[this.k]===it){this.k++;this.speak()}};
+    this.mark(it.b);syn.speak(u);this.ui()},
+  mark(b){view.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));const el=view.querySelector(`[data-b="${b}"]`);if(el){el.classList.add('reading');if(b>=0)el.scrollIntoView({block:'center',behavior:'smooth'})}},
+  pause(){this.on=false;syn&&syn.cancel();this.ui()},
+  toggle(){if(this.on)this.pause();else{const a=cur||A[0];if(this.a===a&&this.q.length&&this.k<this.q.length){this.on=true;this.speak()}else this.start(a,0)}},
+  next(){const i=A.indexOf(this.a);if(A[i+1])this.start(A[i+1],0);else{this.pause();this.mark(-2)}},
+  prev(){const i=A.indexOf(this.a||cur);this.start(A[Math.max(0,i-1)]||A[0],0)},
+  ui(){$('#pPlay').innerHTML=this.on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+    $('#pPlay').setAttribute('aria-label',this.on?'Pause':'Play');
+    const a=this.a||cur||A[0];$('#pNow').textContent=a?(lang==='es'&&a.title_es?a.title_es:a.title):'';
+    $('#pBy').textContent=a?a.author:'';$('#pBar').style.width=this.q.length?(this.k/this.q.length*100)+'%':'0';
+    $('#nEar').classList.toggle('live',this.on)}
+};
+function syncLangBtns(){const lc=$('#lc');if(lc)lc.textContent=lang.toUpperCase();document.querySelectorAll('#pLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
+function openPlayer(show){const pl=$('#player');pl.hidden=show===undefined?!pl.hidden:!show;$('#nEar').setAttribute('aria-expanded',!pl.hidden);if(!pl.hidden)P.ui()}
+$('#nEar').onclick=()=>openPlayer();
+$('#pClose').onclick=()=>openPlayer(false);
+$('#pPlay').onclick=()=>P.toggle();
+$('#pNext').onclick=()=>P.next();$('#pPrev').onclick=()=>P.prev();
+$('#pRate').onchange=e=>{P.rate=+e.target.value;if(P.on&&P.mode!=='rec'){syn.cancel();P.speak()}};
+document.querySelectorAll('#pLang button').forEach(b=>b.onclick=()=>{const was=P.on;setLang(b.dataset.l);if(was&&cur)P.start(cur,0);else{P.q=[];P.ui()}});
+if(!syn)$('#pMsg').textContent='Audio is not supported in this browser.';
+else{syn.getVoices();syn.onvoiceschanged=()=>{}}
+addEventListener('beforeunload',()=>syn&&syn.cancel());
+
+/* recorded narration */
+const AUD=new Audio();AUD.preload='none';let AM={},voice='m';
+try{const v=localStorage.getItem('trellis-voice');if(v==='f')voice='f'}catch(e){}
+fetch('audio.json').then(r=>r.json()).then(d=>{AM=d;P.ui()}).catch(()=>{});
+const VN={en:{m:'Onyx',f:'Heart'},es:{m:'Alex',f:'Dora'}};
+const akey=()=>`${lang}-${voice}`,hasRec=a=>!!(a&&AM[akey()]&&AM[akey()].includes(a.id));
+const _start=P.start.bind(P),_pause=P.pause.bind(P),_toggle=P.toggle.bind(P),_ui=P.ui.bind(P);
+P.start=function(a,k){if(hasRec(a)){syn&&syn.cancel();this.mode='rec';this.on=true;this.a=a;this.q=[];this.k=0;if(cur!==a){this.auto=true;location.hash=a.id;return}this.here(a)}else{AUD.pause();this.mode='tts';_start(a,k)}};
+P.here=function(a){if(this.mode==='rec'){const src=`audio/${akey()}/${a.id}.mp3`;if(!AUD.src.endsWith(src)){AUD.src=src}AUD.playbackRate=this.rate;this.on=true;AUD.play().catch(()=>{this.on=false;this.ui()});this.ui()}else{syn&&syn.cancel();this.on=true;this.speak()}};
+P.pause=function(){if(this.mode==='rec'){AUD.pause();this.on=false;this.ui()}else _pause()};
+P.toggle=function(){const a=cur||A[0];if(this.on){this.pause();return}if(this.mode==='rec'&&this.a===a&&AUD.src&&!AUD.ended){this.here(a);return}this.start(a,0)};
+P.ui=function(){_ui();const r=this.mode==='rec';if(r&&AUD.duration)$('#pBar').style.width=(AUD.currentTime/AUD.duration*100)+'%';
+  document.querySelectorAll('#pVoice button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===voice);b.textContent=(b.dataset.v==='m'?(lang==='es'?'Hombre':'Male'):(lang==='es'?'Mujer':'Female'))+' · '+VN[lang][b.dataset.v]});
+  const a=this.a||cur||A[0];$('#pMsg').textContent=hasRec(a)?(lang==='es'?'Narración grabada. Al terminar, pasa al siguiente artículo.':'Recorded narration. When a story ends, the next one begins.'):(lang==='es'?'Este artículo aún no tiene grabación; se leerá con la voz de su dispositivo.':'This story’s recording is coming soon, so it plays with your device’s voice for now.')};
+AUD.addEventListener('timeupdate',()=>{if(P.mode==='rec'&&AUD.duration)$('#pBar').style.width=(AUD.currentTime/AUD.duration*100)+'%'});
+AUD.addEventListener('ended',()=>{if(P.mode==='rec'&&P.on)P.next()});
+$('#pRate').addEventListener('change',e=>{AUD.playbackRate=+e.target.value});
+document.querySelectorAll('#pVoice button').forEach(b=>b.onclick=()=>{voice=b.dataset.v;try{localStorage.setItem('trellis-voice',voice)}catch(e){}const was=P.on;P.pause();AUD.removeAttribute('src');if(was&&cur)P.start(cur,0);else P.ui()});
+
+/* lightbox */
+const lb=$('#lbox');
+function showLb(){$('#lbImg').src=gal[gi];$('#lbN').textContent=`${gi+1} / ${gal.length}`;const c=$('#lbCap'),g=galInfo[gi];if(g){c.hidden=false;c.href='#'+g.id;c.textContent=g.id==='cover'?'The cover ›':`${lang==='es'&&g.title_es?g.title_es:g.title} · ${lang==='es'?'Página':'Page'} ${g.pg} · ${lang==='es'?'Leer el artículo':'Read the article'} ›`}else c.hidden=true}
+let galInfo=[];
+function openLb(k){if(!gal.length)return;gi=k;showLb();lb.showModal()}
+const step=d=>{gi=(gi+d+gal.length)%gal.length;showLb()};
+$('#lbX').onclick=()=>lb.close();$('#lbP').onclick=()=>step(-1);$('#lbN2').onclick=()=>step(1);
+lb.onclick=e=>{if(e.target===lb)lb.close()};
+
+/* motion */
+let io;
+function reveal(){
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
+    t.querySelectorAll('[data-n]').forEach(countUp);t.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');
+    if(t.matches('[data-n]'))countUp(t)}),{root:app,threshold:.15});
+  view.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+function countUp(el){
+  const n=+el.dataset.n,s=el.dataset.s,dec=n%1?(String(n).split('.')[1].length>1?2:1):0,pre=el.dataset.p!==undefined?el.dataset.p:(s==='M'?'$':''),t0=performance.now();
+  const fmt=v=>pre+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+s;
+  const f=t=>{const k=Math.min(1,(t-t0)/1600),v=n*(1-(1-k)**3);el.textContent=fmt(v);if(k<1)requestAnimationFrame(f)};
+  matchMedia('(prefers-reduced-motion:reduce)').matches?el.textContent=fmt(n):requestAnimationFrame(f);
+}
+app.addEventListener('scroll',()=>{const m=app.scrollHeight-app.clientHeight;$('#prog').style.width=(m>0&&cur?app.scrollTop/m*100:0)+'%'},{passive:true});
+
+/* routing */
+function fillJump(){const sel=$('#jump'),v=sel.value;const secs=[...new Set(A.map(a=>a.sec))];sel.innerHTML=`<option value="">${lang==='es'?'Ir a':'Jump to'}</option>`+secs.map(s=>`<optgroup label="${esc(s)}">${A.filter(a=>a.sec===s).map(a=>`<option value="${a.id}">${esc(lang==='es'&&a.title_es?a.title_es:a.title)} / ${esc(a.author.replace(/^(Pastor|Elder)\s+/,''))}</option>`).join('')}</optgroup>`).join('');sel.value=v}
+function route(){
+  const h=location.hash.slice(1)||'cover',a=A.find(x=>x.id===h);
+  if(lb.open)lb.close();
+  cur=a||null;
+  if(a)article(a);else if(h==='contents')contents();else if(h==='photos')photos();else if(h==='writers')writersPage();else if(h==='facts')factsPage();else cover();
+  app.style.scrollBehavior='auto';app.scrollTop=0;app.style.scrollBehavior='';
+  $('#prog').style.width='0';reveal();navState(h,a);
+  const t=a?a.title:h==='contents'?'Contents':h==='photos'?'Photos':h==='writers'?'The Writers':h==='facts'?'Trellis Tidbits':'';document.title=(t?t+' · ':'')+'The Trellis';
+  if(a&&(P.auto||P.on)){P.auto=false;if(P.a!==a)P.start(a,0);else P.here(a)}
+  else if(!a&&P.on){P.ui()}
+}
+function navState(h,a){
+  const i=a?A.indexOf(a):-1;
+  [['nHome','cover'],['nCon','contents'],['nPh','photos']].forEach(([id,k])=>{const e=$('#'+id);h===k?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current')});
+  $('#jump').value=a?a.id:'';
+  const p=i>0?A[i-1].id:i===0?'cover':null,n=i>=0?A[i+1]?.id:A[0]?.id;
+  $('.pnx').hidden=i<0;
+  const set=(el,t)=>{el.href='#'+(t||'cover');el.setAttribute('aria-disabled',!t)};set($('#nPrev'),p);set($('#nNext'),n);
+}
+route.again=()=>{const h=location.hash.slice(1)||'cover';if(h==='contents')contents();else if(h==='photos')photos();else if(h==='writers')writersPage();else if(h==='facts')factsPage();else cover()};
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{
+  if(lb.open){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);return}
+  if(e.target.matches('input,select'))return;
+  const i=A.findIndex(x=>'#'+x.id===location.hash);
+  if(i<0)return;
+  if(e.key==='ArrowRight'&&A[i+1])location.hash=A[i+1].id;
+  if(e.key==='ArrowLeft')location.hash=i>0?A[i-1].id:'cover';
+});
+const j=u=>fetch(u).then(r=>r.json());
+Promise.all([j('articles.json'),j('writers.json').catch(()=>[]),j('focus.json').catch(()=>({}))]).then(([d,w,f])=>{A=d;W=w;F=f;
+  try{const l=localStorage.getItem('trellis-lang');if(l==='es'){lang='es';document.documentElement.lang='es';syncLangBtns()}}catch(e){}
+  fillJump();
+  $('#jump').onchange=e=>{if(e.target.value)location.hash=e.target.value};
+  route()}).catch(()=>{view.innerHTML='<p id="load">The issue could not be loaded. Please refresh.</p>'});
+}
+</script>
+</body>
+</html>
