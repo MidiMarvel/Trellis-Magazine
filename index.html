@@ -64,6 +64,10 @@ img{display:block;max-width:100%}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ib[aria-disabled=true]{opacity:.3;pointer-events:none}
 .jump{flex:1;display:flex;margin-inline-start:4px}.jump select{width:100%;max-width:420px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--sf);padding:0 10px}
+.media{margin-top:48px;margin-bottom:8px}.media .mk{font:500 13px/1 var(--hd);letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#a8823f);margin:0 0 14px}.vid{margin:0 auto 18px;max-width:860px}.vbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}.vposter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid #c9a56c;cursor:pointer;color:#f6efe0;background:radial-gradient(circle at 50% 40%,#5a6340,#2c311d);padding:18px;text-align:center}
+.vposter .vplay{width:74px;height:74px;border-radius:50%;background:#c9a56c;display:grid;place-items:center;box-shadow:0 8px 24px #0006;transition:transform .2s}.vposter:hover .vplay{transform:scale(1.08)}.vposter svg{width:34px;height:34px;fill:#2a2416;margin-left:4px}
+.vposter .vt,.vposter .vk{color:#f6efe0!important}.vposter .vt{font:500 clamp(16px,3.6cqi,22px)/1.25 var(--hd);letter-spacing:.05em;text-transform:uppercase;max-width:30ch}.vposter .vk{font-size:13px;opacity:.75;letter-spacing:.08em;text-transform:uppercase}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid figcaption{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap;padding:10px 2px;font:500 15px/1.3 var(--hd);letter-spacing:.04em}.vid figcaption a{color:inherit;opacity:.75}.mlink{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;border-radius:14px;background:#3d4329;color:#f6efe0;text-decoration:none;font:500 17px/1.3 var(--hd);letter-spacing:.05em;border:1px solid #c9a56c;margin:0 0 12px}.mlink b{font-size:24px;color:#c9a56c}.mlink:hover{background:#4d5535}
 .pnx{display:flex}.pnx[hidden]{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @container (max-width:620px){.ib span{display:none}.ib{padding:0 8px}}
 #nEar{border:0;background:none;gap:6px;padding:0 12px}#nEar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}#nEar .lc{display:inline!important;font:500 13px/1 var(--hd);letter-spacing:.1em}#nEar:hover{background:var(--line)}#pClose{border:0;background:none;font-size:18px}#pClose:hover{background:var(--line)}
@@ -217,7 +221,7 @@ img{display:block;max-width:100%}
 .search{display:flex;margin-top:26px}
 .search input{flex:1;height:52px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:16px var(--sf);padding:0 22px}
 .empty{color:var(--mute);font-style:italic}
-.foot{margin-top:44px;background:#c9a56c;color:#2a2416;padding:16px 16px 18px;text-align:center}
+.foot a{display:block;color:inherit;text-decoration:none}.foot:hover{background:#d6b57c}.foot{cursor:pointer;margin-top:44px;background:#c9a56c;color:#2a2416;padding:16px 16px 18px;text-align:center}
 .foot b{font:600 18px/1.4 var(--hd);letter-spacing:.14em;text-transform:uppercase}
 .foot p{margin:4px 0 0;font-size:18px;font-weight:600;line-height:1.4}
 </style>
@@ -285,6 +289,24 @@ img{display:block;max-width:100%}
 .fin{margin:1.6em -20px;padding:30px 20px;background:var(--paper);display:grid;gap:26px}
 @container (min-width:760px){.fin{margin:2em -120px;border-radius:26px;padding:40px;grid-template-columns:260px 1fr;align-items:center}}
 .fin .tot{grid-column:1/-1}
+.fin .arc{transition:stroke-dasharray 1.3s cubic-bezier(.3,.7,.2,1)}.fin.in .arc{stroke-dasharray:var(--d) var(--c)}
+.fin .row span i{font-style:normal}
+.kfig{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:10px 0 26px}
+@container (min-width:700px){.kfig{grid-template-columns:repeat(4,1fr);margin-left:-120px;margin-right:-120px}.gauges,.tools{margin-left:-120px;margin-right:-120px}}
+.kf{background:#3d4329;color:#f6efe0;border-radius:18px;padding:22px 18px;border:1px solid #c9a56c;opacity:0;transform:translateY(18px) scale(.97);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.kf.in{opacity:1;transform:none}.kf b{display:block;font:700 clamp(30px,6cqi,44px)/1 var(--hd);color:#e2c48b}.kf span{display:block;margin-top:8px;font-size:14px;line-height:1.35;opacity:.9}
+.gauges{display:grid;gap:18px;margin:8px 0 26px}
+.gauge{background:var(--paper);border-radius:18px;padding:22px 22px 16px;opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}.gauge.in{opacity:1;transform:none}
+.gauge .gt{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.gauge .gt b{font:600 16px var(--hd);letter-spacing:.06em;text-transform:uppercase}.gauge .gt span{font:700 34px/1 var(--hd);color:var(--olive)}.gauge .gt i{font-style:normal}
+.gtrack{position:relative;height:18px;border-radius:9px;background:var(--line);margin:14px 0 10px;overflow:visible}
+.gtrack>i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:linear-gradient(90deg,var(--olive),var(--gold));transition:width 1.5s cubic-bezier(.2,.7,.2,1)}
+.gtrack u{position:absolute;top:-5px;bottom:-5px;border:2px dashed #b8925a;border-radius:8px;z-index:1}
+.gtrack s{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;background:#94602e;z-index:2;border-radius:2px}
+.gauge p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:8px 0 30px}@container (min-width:700px){.tools{grid-template-columns:repeat(3,1fr)}}
+.tool{background:var(--paper);border-radius:16px;padding:18px;border-left:4px solid #b8925a;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.tool.in{opacity:1;transform:none}
+.tool em{font-style:normal;font-size:26px;display:block}.tool b{display:block;font:600 15px var(--hd);letter-spacing:.05em;text-transform:uppercase;margin:6px 0 4px}.tool span{font-size:14px;color:var(--mute);line-height:1.35}
+.anum{font-weight:700;color:var(--olive)}
 .fin .tot small{font:500 13px var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .fin .tot b{display:block;font:700 clamp(40px,8cqi,68px)/1 var(--hd);color:var(--olive)}
 .fin svg{width:min(240px,70cqi);justify-self:center}
@@ -383,7 +405,7 @@ function sections(list){
   const out=secs.map(s=>{const l=list.filter(a=>a.sec===s);return l.length?`<section class="sec wrap"><h2>${esc(s)}</h2><div class="grid">${l.map(card).join('')}</div></section>`:''}).join('');
   return out||'<p class="wrap empty">No articles match that search.</p>';
 }
-const foot=`<footer class="foot"><b>Steele Creek Church</b><p>The Trellis · Issue 05 · December 2026</p></footer>`;
+const foot=`<footer class="foot"><a href="#cover" aria-label="Back to the home page"><b>Steele Creek Church</b><p>The Trellis · Issue 05 · December 2026</p></a></footer>`;
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
 
 /* cover */
@@ -402,7 +424,7 @@ function cover(){
    <blockquote class="verse">“There is a time for everything, and a season for every activity under the heavens.”<cite>Ecclesiastes 3:1</cite></blockquote>
    <div class="btns"><a class="btn f" href="#${A[0].id}">Start reading</a><a class="btn" href="#contents">Contents</a></div>
    </div></div></section>
-  <section class="stats"><h2 class="bynum">By the Numbers</h2><div class="wrap">${stats.map(s=>{const p=s[3]!==undefined?s[3]:'';return `<div class="stat rv"><b data-n="${s[0]}" data-p="${p}" data-s="${s[1]}">${p}0${s[1]}</b><span>${s[2]}</span></div>`}).join('')}<p class="bynote">Financial figures from the Annual Report by Pastor Jason Wilson. <a href="#annual-report">Read the report ›</a></p></div></section>
+  <section class="stats"><h2 class="bynum">By the Numbers</h2><div class="wrap">${stats.map(s=>{const p=s[3]!==undefined?s[3]:'';return `<div class="stat rv"><b data-n="${s[0]}" data-p="${p}" data-s="${s[1]}">${p}0${s[1]}</b><span>${s[2]}</span></div>`}).join('')}<p class="bynote"><a href="#annual-report">Read the Annual Report ›</a></p></div></section>
   <section class="wrap"><a class="wtile ftile rv" href="#facts"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="grapes"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.4V3.6c0-.9.5-1.6 1.3-2"/><path d="M12.6 4.2c1.3-1.7 3.6-2.1 5.4-1.2-.7 2-2.8 3.1-4.9 2.7"/></g><g fill="currentColor" stroke="var(--bg)" stroke-width=".9"><circle cx="9" cy="8.8" r="2.4"/><circle cx="15" cy="8.8" r="2.4"/><circle cx="6.6" cy="12.6" r="2.2"/><circle cx="17.4" cy="12.6" r="2.2"/><circle cx="12" cy="11.8" r="2.4"/><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></g></svg></span><span class="wt"><b>Trellis Tidbits</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="#writers"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span><span class="wt"><small>Meet the people behind this issue</small><b>The Writers</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="The-Trellis-December-2026.pdf" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdf"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span class="wt"><small>The full magazine · 47 single pages</small><b>Download The Trellis</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></section>
   ${foot}`;
 }
@@ -471,7 +493,7 @@ const FACTS=[
   'The goal: every member knows someone knows their name, cares about their family and is there when life gets hard.',
   '“Healthy Christians build healthy families, healthy families build healthy churches, and healthy churches change the world.”',
   'Members are invited to lead or co-lead Life Groups, join a Triad and welcome newcomers in their neighborhood.']},
- {t:'Living on Target',a:'global-clarkson',by:'Pastor Brad Clarkson',tl:[['1995','Steele Creek is planted as a house of prayer for all people.'],['2005','At a vision service the elders commit every resource to discipleship, and Pastor Kelvin writes Living on Target.'],['2023','Local and global expansion of the Living on Target movement.'],['2027','The goal: Arrowood and the local campuses become the proof of concept for the vision.']],rows:[
+ {t:'Living on Target',a:'global-clarkson',by:'Pastor Brad Clarkson',tl:[['1995','Steele Creek is planted as a house of prayer for all people.'],['2005','At a vision service the elders commit every resource to discipleship, and Pastor Kelvin writes Living on Target.'],['2023','Local and global expansion of the Living on Target movement.'],['2027','The goal: Arrowood and the local campuses become the proof of concept for the Living on Target discipleship vision.']],rows:[
   'Four foundations: loving and serving Christ, Home, Church and World.',
   'Often when we teach the second foundation, loving and serving the home, conference attendees text family members and others to seek reconciliation. These text messages are happening during the session.',
   'Pastors who embrace the vision can join the Living on Target Network.',
@@ -549,18 +571,34 @@ function contents(){
 }
 
 /* article */
+function finExtra(L){
+  const k=L?[['$','5.1','M','ingresos totales en el año'],['$','1.05','M','a misiones, cuidado, compasión y vivienda'],['$','10','K+','al mes para socios misioneros'],['','4','','apartamentos de vivienda temporal']]
+   :[['$','5.1','M','total income for the year'],['$','1.05','M','to missions, care, compassion and housing'],['$','10','K+','every month to mission partners'],['','4','','temporary housing apartments']];
+  const g=(t,v,goal,lo,hi,note)=>`<div class="gauge rv"><div class="gt"><b>${t}</b><span><i data-n="${v}" data-p="" data-s="%">0%</i></span></div><div class="gtrack">${lo!=null?`<u style="left:${lo}%;width:${hi-lo}%"></u>`:''}${goal!=null?`<s style="left:${goal}%"></s>`:''}<i data-w="${v}"></i></div><p>${note}</p></div>`;
+  const tools=L?[['🏠','Administración de propiedades','Seguridad, climatización, terrenos, edificios'],['💡','Servicios','Agua, gas, electricidad, residuos'],['📖','Suministros ministeriales','Libro Living on Target, bautismo, Santa Cena'],['🗂️','Administración','Copiadoras, correo, suscripciones'],['💻','Tecnología','Teléfono, internet, equipos y software'],['🧾','Finanzas','Seguros, auditoría independiente, verificaciones']]
+   :[['🏠','Property management','Security, HVAC, grounds, buildings'],['💡','Utilities','Water, gas, power, waste removal'],['📖','Ministry supplies','Living on Target book, baptism, communion'],['🗂️','Administration','Copiers, postage, subscriptions'],['💻','Information technology','Phone, internet, computers and software'],['🧾','Finance','Insurance, independent audit, background checks']];
+  return `<h2>${L?'Cifras clave':'Key figures'}</h2>
+  <div class="kfig">${k.map((x,i)=>`<div class="kf rv" style="transition-delay:${i*.12}s"><b data-n="${x[1]}" data-p="${x[0]}" data-s="${x[2]}">${x[0]}0${x[2]}</b><span>${x[3]}</span></div>`).join('')}</div>
+  <h2>${L?'Cómo se compara':'How we measure up'}</h2>
+  <div class="gauges">${g(L?'Misiones, cuidado, compasión y vivienda':'Missions, care, compassion and housing',20.6,15,null,null,L?'La meta es al menos 15% de los ingresos. Este año: 20.6%, por encima de la meta.':'Our goal is at least 15% of income. This year: 20.6%, well above the goal.')}
+  ${g(L?'Personal':'Personnel',49.6,null,40,60,L?'Los expertos recomiendan entre 40% y 60% para iglesias. Steele Creek: 49.6%, dentro del rango.':'Experts recommend churches spend 40 to 60% on personnel. Steele Creek: 49.6%, right in the healthy range.')}</div>
+  <h2>${L?'Dónde van $692,639 en herramientas y administración':'Where $692,639 in tools and administration goes'}</h2>
+  <div class="tools">${tools.map((t,i)=>`<div class="tool rv" style="transition-delay:${i*.08}s"><em aria-hidden="true">${t[0]}</em><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div>`;
+}
 function finance(L){
   const cats=L?[['Personal',2533418.36,49.6,'#555d3c'],['Misiones, cuidado, compasión y vivienda',1054123.13,20.6,'#b8925a'],['Herramientas ministeriales y administración',692639.03,13.5,'#94602e'],['Implementación del ministerio',586984.97,11.5,'#8a9470'],['Remanente: ahorros, reservas, capital',244818.02,4.8,'#d8c7a3']]
    :[['Personnel',2533418.36,49.6,'#555d3c'],['Missions, care, compassion and housing',1054123.13,20.6,'#b8925a'],['Ministry tools and administration',692639.03,13.5,'#94602e'],['Ministry implementation',586984.97,11.5,'#8a9470'],['Remainder: savings, holdings, capital',244818.02,4.8,'#d8c7a3']];
   let a0=0;const R=80,C=2*Math.PI*R;
-  const arcs=cats.map(c=>{const len=C*c[2]/100,s=`<circle r="${R}" cx="100" cy="100" fill="none" stroke="${c[3]}" stroke-width="34" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-a0}" transform="rotate(-90 100 100)"><title>${esc(c[0])}: ${c[2]}%</title></circle>`;a0+=len;return s}).join('');
+  const arcs=cats.map(c=>{const len=C*c[2]/100,s=`<circle r="${R}" cx="100" cy="100" fill="none" stroke="${c[3]}" stroke-width="34" class="arc" style="--d:${len.toFixed(2)};--c:${C.toFixed(2)};transition-delay:${(a0/C*1.2).toFixed(2)}s" stroke-dasharray="0 ${C}" stroke-dashoffset="${-a0}" transform="rotate(-90 100 100)"><title>${esc(c[0])}: ${c[2]}%</title></circle>`;a0+=len;return s}).join('');
   const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2});
   const camps=[['Arrowood','1929 West Arrowood Road, Charlotte, NC 28217',[['Sunday Morning Congregation','Sundays 10:15am · Main Sanctuary'],['Arabic Congregation','Sundays 10:15am · Small Tent'],['Latino Congregation','Sundays 10:15am · Large Tent'],['Family Ministry','6 weeks to 12th grade, all Sunday morning congregations'],['Saturday Morning Congregation','Saturdays 11:00am · Small Tent'],['Saturday Night Congregation','Saturdays 5:30pm · Large Tent']]],['Eastfield','11800 Eastfield Road, Huntersville, NC 28078',[['Sunday Morning Congregation','Sundays 10:15am · Main Sanctuary']]],['Trinity Chapel','2009 West Arrowood Road, Charlotte, NC 28217',[['Sunday Morning Congregation','Sundays 10:15am · Main Sanctuary']]]];
-  return `<div class="fin rv"><div class="tot"><small>${L?'Ingresos totales, septiembre de 2025 a agosto de 2026':'Total income, September 2025 to August 2026'}</small><b>${usd(5111983.51)}</b></div>
-  <svg viewBox="0 0 200 200" role="img" aria-label="Spending by category">${arcs}<text x="100" y="96" text-anchor="middle" font-family="Oswald" font-size="30" font-weight="700" fill="currentColor">49.6%</text><text x="100" y="118" text-anchor="middle" font-family="Lora" font-size="11" fill="currentColor" opacity=".7">${L?'al personal':'to personnel'}</text></svg>
-  <div class="rows">${cats.map(c=>`<div class="row"><div class="t"><b>${esc(c[0])}</b><span>${usd(c[1])} · ${c[2]}%</span></div><div class="bar"><i style="background:${c[3]}" data-w="${c[2]*2}"></i></div></div>`).join('')}</div></div>
+  return `<div class="fin rv"><div class="tot"><small>${L?'Ingresos totales, septiembre de 2025 a agosto de 2026':'Total income, September 2025 to August 2026'}</small><b data-n="5111983.51" data-p="$" data-s="">$0.00</b></div>
+  <svg viewBox="0 0 200 200" role="img" aria-label="Spending by category">${arcs}<text x="100" y="96" text-anchor="middle" font-family="Oswald" font-size="30" font-weight="700" fill="currentColor"><tspan data-n="49.6" data-p="" data-s="%">0%</tspan></text><text x="100" y="118" text-anchor="middle" font-family="Lora" font-size="11" fill="currentColor" opacity=".7">${L?'al personal':'to personnel'}</text></svg>
+  <div class="rows">${cats.map(c=>`<div class="row"><div class="t"><b>${esc(c[0])}</b><span><i data-n="${c[1]}" data-p="$" data-s="">$0</i> · ${c[2]}%</span></div><div class="bar"><i style="background:${c[3]}" data-w="${c[2]*2}"></i></div></div>`).join('')}</div></div>
+  ${finExtra(L)}
   <h2>${L?'Nuestros campus':'Our campuses'}</h2><div class="camps">${camps.map(c=>`<div class="camp rv"><h3>${esc(c[0])}</h3><address>${esc(c[1])}</address>${c[2].map(g=>`<p><b>${esc(g[0])}</b>${esc(g[1])}</p>`).join('')}</div>`).join('')}</div>`;
 }
+function nums(t){return t.replace(/(\$)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(\+?)|(\b\d{1,3}(?:,\d{3})*(?:\.\d+)?)(%|\+)/g,(m,d,v,pl,v2,suf)=>{const val=(d?v:v2).replace(/,/g,''),pre=d||'',s=d?(pl||''):suf;return `<span class="anum" data-n="${val}" data-p="${pre}" data-s="${s}">${m}</span>`})}
 function li(x,i){const m=x.match(/^([^:]{2,40}:)(.*)$/);return m?`<li data-b="${i}"><b>${esc(m[1])}</b>${esc(m[2])}</li>`:`<li data-b="${i}">${esc(x)}</li>`}
 function bodyHTML(a,blocks,L){
   const ps=blocks.map((b,i)=>[b,i]).filter(([b])=>b.t==='p').map(([,i])=>i);
@@ -573,7 +611,7 @@ function bodyHTML(a,blocks,L){
   blocks.forEach((b,i)=>{
     if(b.t==='li'){ul.push(li(b.x,i));return}
     flushUl();
-    if(b.t==='p')h+=`<p data-b="${i}">${esc(b.x)}</p>`;
+    if(b.t==='p')h+=`<p data-b="${i}" class="np">${nums(esc(b.x))}</p>`;
     else if(b.t==='h')h+=b.x==='SPECIAL'?finance(L):`<h2 data-b="${i}">${esc(b.x)}</h2>`;
     else if(b.t==='verse')h+=`<blockquote class="scrip" data-b="${i}">${b.x.map(l=>`<span>${esc(l)}</span>`).join('')}</blockquote>`;
     if(i===fAt)h+=`<figure class="fig rv"><button data-g="1" aria-label="View photo larger">${pic(a.img[1])}</button></figure>`;
@@ -583,6 +621,7 @@ function bodyHTML(a,blocks,L){
   flushUl();return h;
 }
 const blocksOf=a=>lang==='es'&&a.blocks_es?a.blocks_es:a.blocks;
+function media(a,L){if(!a.media)return'';return`<section class="wrap media" aria-label="${L?'Video y enlaces':'Video and links'}"><p class="mk">${L?'Más allá de la página':'Beyond the page'}</p>${a.media.map(m=>m.t==='vimeo'?`<figure class="vid"><button class="vbox vposter" data-vid="${m.id}" aria-label="${L?'Reproducir video':'Play video'}: ${esc(L?m.es:m.en)}"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">${esc(L?m.es:m.en)}</span><span class="vk">${L?'Toque para ver el video':'Tap to watch the video'}</span></button><figcaption><a href="${m.u}" target="_blank" rel="noopener">${L?'Ver en Vimeo':'Watch on Vimeo'} ›</a></figcaption></figure>`:`<a class="mlink" href="${m.u}" target="_blank" rel="noopener"><span>${esc(L?m.es:m.en)}</span><b>›</b></a>`).join('')}</section>`}
 function article(a){
   const i=A.indexOf(a),c=SC[a.sec],p=A[i-1],n=A[i+1];
   const L=lang==='es'&&!!a.blocks_es;
@@ -597,6 +636,7 @@ function article(a){
    <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!L}">English</button><button data-lang="es" aria-pressed="${L}">Español</button><button class="lis" id="aListen" aria-label="Listen to this article">${EAR}<span>${L?'Escuchar':'Listen'}</span></button></div></div>${hero}</div></header>
    <div class="body">${bodyHTML(a,L?a.blocks_es:a.blocks,L)}</div>
    ${rest.length?`<section class="gal"><h2>${a.special?'Fruit across the campuses':'From the story'}</h2><div class="strip" id="strip">${rest.map(f=>`<button data-gi="${a.img.indexOf(f)}" aria-label="View photo larger"><img loading="lazy" src="${im(f)}" alt=""></button>`).join('')}</div>${rest.length>2?'<div class="gnav"><button class="rb" id="sp" aria-label="Scroll photos left">‹</button><button class="rb" id="sn" aria-label="Scroll photos right">›</button></div>':''}</section>`:''}
+   ${media(a,L)}
    <nav class="wrap pn" aria-label="More stories">${nav(p,'pv',L?'Artículo anterior':'Previous article')}${nav(n,'nx',L?'Siguiente artículo':'Next article')}</nav></article>${foot}`;
   view.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);if(P.on)P.start(a,0)});
   $('#aListen').onclick=()=>{openPlayer(true);P.start(a,0)};
@@ -686,7 +726,7 @@ function reveal(){
   io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
     t.querySelectorAll('[data-n]').forEach(countUp);t.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');
     if(t.matches('[data-n]'))countUp(t)}),{root:app,threshold:.15});
-  view.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  view.querySelectorAll('.rv').forEach(el=>io.observe(el));view.querySelectorAll('.anum').forEach(el=>io.observe(el));
 }
 function countUp(el){
   const n=+el.dataset.n,s=el.dataset.s,dec=n%1?(String(n).split('.')[1].length>1?2:1):0,pre=el.dataset.p!==undefined?el.dataset.p:(s==='M'?'$':''),t0=performance.now();
@@ -696,6 +736,8 @@ function countUp(el){
 }
 app.addEventListener('scroll',()=>{const m=app.scrollHeight-app.clientHeight;$('#prog').style.width=(m>0&&cur?app.scrollTop/m*100:0)+'%'},{passive:true});
 
+document.addEventListener('click',e=>{if(e.target.closest('.foot a')&&(!location.hash||location.hash==='#cover')){e.preventDefault();app.scrollTo({top:0,behavior:'smooth'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('.vposter');if(!b)return;const d=document.createElement('div');d.className='vbox';d.innerHTML=`<iframe src="https://player.vimeo.com/video/${b.dataset.vid}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&playsinline=1" title="${b.getAttribute('aria-label')}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;b.replaceWith(d)});
 /* routing */
 function fillJump(){const sel=$('#jump'),v=sel.value;const secs=[...new Set(A.map(a=>a.sec))];sel.innerHTML=`<option value="">${lang==='es'?'Ir a':'Jump to'}</option>`+secs.map(s=>`<optgroup label="${esc(s)}">${A.filter(a=>a.sec===s).map(a=>`<option value="${a.id}">${esc(lang==='es'&&a.title_es?a.title_es:a.title)} / ${esc(a.author.replace(/^(Pastor|Elder)\s+/,''))}</option>`).join('')}</optgroup>`).join('');sel.value=v}
 function route(){
