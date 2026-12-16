@@ -189,6 +189,11 @@ img{display:block;max-width:100%}
 #app .ah .jt{margin:6px 0 0!important}
 #app .ah .pg{margin-top:18px}
 @container (max-width:520px){#app .ah .bav{width:64px;height:64px}#app .ah .by{--k:1.8px}#app .ah .bl{gap:14px}}
+
+.ipnext{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:44px;padding-bottom:50px}
+.ipnext .btn.arrow{min-height:70px;padding:0 64px 0 40px;font-size:20px;letter-spacing:.1em;border:0;border-radius:0;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%,14px 50%);background:linear-gradient(90deg,var(--olive),#6b7547);color:var(--paper);display:inline-flex;align-items:center;gap:14px;text-decoration:none;font-family:var(--hd);text-transform:uppercase}
+.ipnext .btn.arrow svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ipn{margin:0;color:var(--mute);font-size:15px;text-align:center}.ipn b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -623,7 +628,7 @@ function sig(n,k){const g=SIG[n];if(!g)return esc(n);return `<span class="sig" r
 const ES=()=>lang==='es',tr=(e,x)=>ES()?x:e;
 const SECES={'Campuses and congregations':'Campus y congregaciones','Care and worship':'Cuidado y adoración','Every generation':'Cada generación','Neighborhoods and nations':'Vecindarios y naciones','Prayer, hope and fellowship':'Oración, esperanza y comunión','The Fruit of Our Vision':'El fruto de nuestra visión'};
 const secL=s=>ES()&&SECES[s]?SECES[s]:s;
-const BUILD='261216.0020';
+const BUILD='261216.0025';
 const foot=()=>`<footer class="foot"><a href="#cover" aria-label="${tr('Back to the home page','Volver al inicio')}"><b>Steele Creek Church</b><p>${tr('The Trellis · Issue 05 · December 2026','The Trellis · Número 05 · Diciembre de 2026')}</p></a></footer>`;
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
 
@@ -642,7 +647,7 @@ function cover(){
    <p class="mtag"><span>${tr('Changing seasons, unchanging God','Las estaciones cambian, Dios no cambia')}</span></p>
    <p class="mdate">${tr('December 2026 - Issue 05','Diciembre de 2026 - Número 05')}<br>${tr('5th anniversary edition','Edición del 5.º aniversario')}</p>
    <blockquote class="verse">${tr('“There is a time for everything, and a season for every activity under the heavens.”<cite>Ecclesiastes 3:1</cite>','“Para todas las cosas hay sazón, y todo lo que se quiere debajo del cielo tiene su tiempo.”<cite>Eclesiastés 3:1 (RV 1909)</cite>')}</blockquote>
-   <div class="btns"><a class="btn f arrow" href="#${A[0].id}">${tr('Start reading','Comenzar a leer')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="btn rect" href="#contents">${tr('Articles','Artículos')}</a></div>
+   <div class="btns"><a class="btn f arrow" href="#intro">${tr('Start reading','Comenzar a leer')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="btn rect" href="#contents">${tr('Articles','Artículos')}</a></div>
    </div></div></section>
   <section class="stats"><h2 class="bynum">${tr('By the Numbers','En cifras')}</h2><div class="wrap">${stats.map(s=>{const p=s[3]!==undefined?s[3]:'';return `<div class="stat rv"><b data-n="${s[0]}" data-p="${p}" data-s="${s[1]}">${p}0${s[1]}</b><span>${s[2]}</span></div>`}).join('')}<p class="bynote"><a href="#annual-report">${tr('Read the Annual Report ›','Leer el informe anual ›')}</a></p></div></section>
   <section class="wrap"><div class="wgrid"><a class="wtile ftile rv" href="#facts"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="grapes"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.4V3.6c0-.9.5-1.6 1.3-2"/><path d="M12.6 4.2c1.3-1.7 3.6-2.1 5.4-1.2-.7 2-2.8 3.1-4.9 2.7"/></g><g fill="currentColor" stroke="var(--bg)" stroke-width=".9"><circle cx="9" cy="8.8" r="2.4"/><circle cx="15" cy="8.8" r="2.4"/><circle cx="6.6" cy="12.6" r="2.2"/><circle cx="17.4" cy="12.6" r="2.2"/><circle cx="12" cy="11.8" r="2.4"/><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></g></svg></span><span class="wt"><b>${tr('Trellis<br>Tidbits','Curiosidades<br>de The Trellis')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="#writers"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span><span class="wt"><small>${tr('Meet the people behind this issue','Conozca a quienes hicieron este número')}</small><b>${tr('The<br>Writers','Los<br>escritores')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="The-Trellis-December-2026.pdf" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdf"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span class="wt"><small>${tr('The full magazine · 47 single pages','La revista completa · 47 páginas')}</small><b>${tr('Download<br>The Trellis','Descargar<br>The Trellis')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></div></section>
@@ -781,10 +786,12 @@ function photos(){
   view.innerHTML=`<section class="wrap" style="padding-top:36px"><h1 class="vt">${tr('Photos','Fotos')}</h1><p style="margin:6px 0 0;color:var(--mute)">${tr(`All ${P.length} photos from this issue, grouped by story. Tap any photo to see it full size.`,`Las ${P.length} fotos de este número, agrupadas por artículo. Toque cualquier foto para verla en tamaño completo.`)}</p>${groups}</section>${foot()}`;
   gal=P.map(p=>im(p.f));galInfo=P.map(p=>p.a);view.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>openLb(+b.dataset.all));
 }
-function contents(){
-  view.innerHTML=`<section class="intro"><div class="wrap"><div><h1 class="vt">The Trellis</h1>
+function introSec(){return `<section class="intro"><div class="wrap"><div><h1 class="vt">The Trellis</h1>
   <p>${tr('The Trellis is the annual magazine of Steele Creek Church. In a vineyard, it is the most essential tool of the vinedresser, guiding the vine off the ground and into the fresh air and sunshine it needs to thrive. By elevating the vine, the trellis protects its fruit and promotes healthy growth. The vision for this magazine is to display God’s glory by elevating the fruit of His church.','The Trellis es la revista anual de Steele Creek Church. En un viñedo, el enrejado (trellis) es la herramienta más esencial del viñador: levanta la vid del suelo hacia el aire fresco y la luz del sol que necesita para prosperar. Al elevar la vid, el enrejado protege su fruto y promueve un crecimiento sano. La visión de esta revista es mostrar la gloria de Dios elevando el fruto de Su iglesia.')}</p></div>
-  <div class="arch sm">${pic('002-001',0,0)}</div></div></section>
+  <div class="arch sm">${pic('002-001',0,0)}</div></div></section>`}
+function introPage(){const a=A[0];view.innerHTML=`${introSec()}<section class="wrap ipnext"><a class="btn f arrow" href="#${a.id}">${tr('Begin reading','Comenzar a leer')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><p class="ipn">${tr('First article','Primer artículo')}: <b>${esc(tl(a))}</b></p></section>${foot()}`}
+function contents(){
+  view.innerHTML=`${introSec()}
   <section class="wrap" style="padding-top:30px"><h2 class="ct">${tr('Articles','Artículos')}</h2><p style="margin:6px 0 0;color:var(--mute)">${tr(`${A.length} stories from across Steele Creek Church`,`${A.length} artículos de toda Steele Creek Church`)}</p>
   <div class="search"><input id="q" type="search" placeholder="${tr('Search by title or author','Buscar por título o autor')}" aria-label="${tr('Search articles','Buscar artículos')}"></div></section><div id="res">${sections(A)}</div>${foot()}`;
   $('#q').oninput=e=>{const q=e.target.value.toLowerCase();$('#res').innerHTML=sections(A.filter(a=>(a.title+' '+a.author+' '+(a.sub||'')+' '+(a.title_es||'')).toLowerCase().includes(q)));reveal()};
@@ -969,10 +976,10 @@ function route(){
   const h=location.hash.slice(1)||'cover',a=A.find(x=>x.id===h);
   if(lb.open)lb.close();
   cur=a||null;
-  if(a)article(a);else if(h==='contents')contents();else if(h==='photos')photos();else if(h==='writers')writersPage();else if(h==='facts')factsPage();else cover();
+  if(a)article(a);else if(h==='intro')introPage();else if(h==='contents')contents();else if(h==='photos')photos();else if(h==='writers')writersPage();else if(h==='facts')factsPage();else cover();
   app.style.scrollBehavior='auto';app.scrollTop=0;app.style.scrollBehavior='';
   $('#prog').style.width='0';reveal();navState(h,a);
-  const t=a?a.title:h==='contents'?'Contents':h==='photos'?'Photos':h==='writers'?'The Writers':h==='facts'?'Trellis Tidbits':'';document.title=(t?t+' · ':'')+'The Trellis';
+  const t=a?a.title:h==='intro'?'Welcome':h==='contents'?'Contents':h==='photos'?'Photos':h==='writers'?'The Writers':h==='facts'?'Trellis Tidbits':'';document.title=(t?t+' · ':'')+'The Trellis';
   if(a&&(P.auto||P.on)){P.auto=false;if(P.a!==a)P.start(a,0);else P.here(a)}
   else if(!a&&P.on){P.ui()}
 }
