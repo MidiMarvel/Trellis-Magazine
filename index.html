@@ -628,7 +628,7 @@ function sig(n,k){const g=SIG[n];if(!g)return esc(n);return `<span class="sig" r
 const ES=()=>lang==='es',tr=(e,x)=>ES()?x:e;
 const SECES={'Campuses and congregations':'Campus y congregaciones','Care and worship':'Cuidado y adoración','Every generation':'Cada generación','Neighborhoods and nations':'Vecindarios y naciones','Prayer, hope and fellowship':'Oración, esperanza y comunión','The Fruit of Our Vision':'El fruto de nuestra visión'};
 const secL=s=>ES()&&SECES[s]?SECES[s]:s;
-const BUILD='261216.0025';
+const BUILD='261216.0031';
 const foot=()=>`<footer class="foot"><a href="#cover" aria-label="${tr('Back to the home page','Volver al inicio')}"><b>Steele Creek Church</b><p>${tr('The Trellis · Issue 05 · December 2026','The Trellis · Número 05 · Diciembre de 2026')}</p></a></footer>`;
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
 
@@ -789,7 +789,7 @@ function photos(){
 function introSec(){return `<section class="intro"><div class="wrap"><div><h1 class="vt">The Trellis</h1>
   <p>${tr('The Trellis is the annual magazine of Steele Creek Church. In a vineyard, it is the most essential tool of the vinedresser, guiding the vine off the ground and into the fresh air and sunshine it needs to thrive. By elevating the vine, the trellis protects its fruit and promotes healthy growth. The vision for this magazine is to display God’s glory by elevating the fruit of His church.','The Trellis es la revista anual de Steele Creek Church. En un viñedo, el enrejado (trellis) es la herramienta más esencial del viñador: levanta la vid del suelo hacia el aire fresco y la luz del sol que necesita para prosperar. Al elevar la vid, el enrejado protege su fruto y promueve un crecimiento sano. La visión de esta revista es mostrar la gloria de Dios elevando el fruto de Su iglesia.')}</p></div>
   <div class="arch sm">${pic('002-001',0,0)}</div></div></section>`}
-function introPage(){const a=A[0];view.innerHTML=`${introSec()}<section class="wrap ipnext"><a class="btn f arrow" href="#${a.id}">${tr('Begin reading','Comenzar a leer')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><p class="ipn">${tr('First article','Primer artículo')}: <b>${esc(tl(a))}</b></p></section>${foot()}`}
+function introPage(){const a=A[0];view.innerHTML=`${introSec()}<section class="wrap ipnext"><a class="btn f arrow" href="#${a.id}">${tr('Continue','Continuar')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><p class="ipn">${tr('First article','Primer artículo')}: <b>${esc(tl(a))}</b></p></section>${foot()}`}
 function contents(){
   view.innerHTML=`${introSec()}
   <section class="wrap" style="padding-top:30px"><h2 class="ct">${tr('Articles','Artículos')}</h2><p style="margin:6px 0 0;color:var(--mute)">${tr(`${A.length} stories from across Steele Creek Church`,`${A.length} artículos de toda Steele Creek Church`)}</p>
