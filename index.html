@@ -115,6 +115,80 @@ img{display:block;max-width:100%}
 
 #top .tmark{height:46px!important;display:flex;align-items:center}#top .tmark img{height:46px!important;width:auto!important;max-width:none!important}
 .stat b,.kf b,.gauge .gt span,.fnum,.fst b,.fbig b{font-family:var(--tt)!important;font-weight:400!important;letter-spacing:.01em!important}
+#app .wgrid .wtile b{font-size:clamp(22px,2.7cqi,32px);line-height:1.02}@container (max-width:760px){#app .wgrid .wtile b{font-size:clamp(14px,4cqi,19px)}}
+.mdate{line-height:1.5}
+
+.ifig{display:grid;gap:10px;margin:28px 0;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.ifig.in{opacity:1;transform:none}
+.ifig.n1{grid-template-columns:1fr}.ifig.n2{grid-template-columns:1fr 1fr}.ifig.n3{grid-template-columns:repeat(3,1fr)}
+.ifig button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;display:block;aspect-ratio:4/3}
+.ifig.n1 button{aspect-ratio:auto;width:fit-content;max-width:100%;margin:0 auto}
+.ifig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.ifig.n1 img{width:auto;max-width:100%;height:auto;max-height:540px}
+.ifig button:hover img{transform:scale(1.03)}
+@container (min-width:900px){.ifig{margin-left:-90px;margin-right:-90px}}
+@container (max-width:520px){.ifig.n3{grid-template-columns:1fr 1fr}.ifig.n3 button:first-child{grid-column:1/-1}}
+
+:root{--au:var(--tm),serif;--au0:'','Brush Script MT',cursive}
+.ah .by{font:400 clamp(36px,4.8cqi,48px)/1.2 var(--au)!important;color:#e2c48b!important}
+.card p{font:400 32px/1.15 var(--au)!important;color:#9a7440!important}
+.fhead p{font:400 30px/1.2 var(--au)!important;color:#9a7440!important}
+.ph p{font:400 30px/1.2 var(--au)!important;color:#9a7440!important}
+.pnow small{--k:1.1px;font:italic 400 16px var(--tm)!important;line-height:0!important;margin-top:6px!important}
+
+.sig{display:inline-block;vertical-align:middle;width:calc(var(--w) * var(--k));height:calc(var(--h) * var(--k));background:currentColor;-webkit-mask:var(--u) no-repeat left center/contain;mask:var(--u) no-repeat left center/contain}
+.ah .by{--k:2.1px;font:inherit!important;color:#e2c48b!important;margin-top:16px!important;line-height:0!important}
+.card p{--k:1.25px;font:inherit!important;color:#9a7440!important;line-height:0!important;margin-top:10px!important}
+.fhead p{--k:1.2px;font:500 12px var(--hd)!important;color:#9a7440!important;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ph p{--k:1.2px;font:500 15px var(--sf)!important;color:#9a7440!important;display:flex;align-items:center;gap:8px}
+@container (max-width:520px){.ah .by{--k:1.7px}}
+
+.sig{transform:rotate(-7deg);transform-origin:left bottom}
+.ah .by{margin:22px 0 6px!important}
+.card p{margin:14px 0 2px!important}
+.jt{display:block;font:500 12px/1.3 var(--hd);letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.ah .jt{color:#f3e7cc;font-size:13px;margin:2px 0 10px}
+.card .jt{color:var(--mute);font-size:11px;letter-spacing:.12em}
+.jt{font-size:10px!important;letter-spacing:.14em!important;margin-top:2px!important}.ah .jt{font-size:10.5px!important}.card .jt{font-size:9px!important}
+
+.sig{width:calc(var(--w) * var(--k) * var(--x,1));height:calc(var(--h) * var(--k) * var(--x,1))}
+.ah h1{position:relative;z-index:1}
+.ah .by{--k:3px;margin:-14px 0 4px 4px!important;position:relative;z-index:2}
+.ah .jt{margin:8px 0 12px!important;line-height:1.6!important}
+@container (max-width:520px){.ah .by{--k:2.3px;margin-top:-8px!important}}
+
+/* article header: light editorial (option 5) */
+#app .ah{background:var(--paper);color:var(--ink)}
+#app .ah .wrap{grid-template-columns:42% 1fr;align-items:center;gap:56px;padding-top:40px;padding-bottom:40px;min-height:min(70vh,600px)}
+#app .ah .txt{order:2;padding-bottom:0}
+#app .ah .wrap>:not(.txt){order:1}
+#app .ah .arch{width:100%;max-width:none;height:min(62vh,540px);aspect-ratio:auto;justify-self:stretch}
+#app .ah .arch::before{display:none}
+#app .ah .arch img{border-radius:0 999px 999px 0}
+#app .ah .arch.no{background:var(--olive);border-radius:0 999px 999px 0}
+#app .ah .kick{color:#9a7440;opacity:1}
+#app .ah h1{color:var(--olive)}
+#app .ah .sub{color:var(--mute)}
+#app .ah .by{color:#141414!important;margin:-26px 0 4px 40px!important}
+#app .ah .jt{color:#7a7563!important;opacity:1}
+#app .ah .pg{color:var(--mute);opacity:1}
+#app .ah .lang button{border-color:color-mix(in srgb,var(--olive) 55%,transparent);color:var(--olive)}
+#app .ah .lang button[aria-pressed=true]{background:var(--olive);color:var(--paper);border-color:var(--olive)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #app .ah .by{color:#f3ead7!important}}
+:root[data-theme=dark] #app .ah .by{color:#f3ead7!important}
+@container (max-width:760px){#app .ah .wrap{grid-template-columns:1fr;gap:26px;padding-top:0}#app .ah .arch{height:min(52vh,380px);margin:0 calc(var(--pad,20px) * -1)}#app .ah .arch img,#app .ah .arch.no{border-radius:0 0 999px 999px / 0 0 220px 220px}#app .ah .by{margin-left:24px!important}}
+
+#app .ah .by .sig{filter:drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 1px var(--paper))}
+@container (max-width:760px){#app .ah .arch{width:calc(100% + 40px);margin:0 -20px;justify-self:auto}}
+
+/* option D byline */
+#app .ah .bl{display:flex;align-items:center;gap:18px;margin-top:26px}
+#app .ah .bav{flex:none;width:80px;height:80px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);background:var(--line)}
+#app .ah .bav img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transform:scale(1.35)}
+#app .ah .bav img.full{transform:none}
+#app .ah .by{margin:0!important;--k:2.2px;line-height:0!important}
+#app .ah .by .sig{filter:none}
+#app .ah .jt{margin:6px 0 0!important}
+#app .ah .pg{margin-top:18px}
+@container (max-width:520px){#app .ah .bav{width:64px;height:64px}#app .ah .by{--k:1.8px}#app .ah .bl{gap:14px}}
 </style>
 </head>
 <body>
@@ -533,7 +607,7 @@ const initials=n=>n.split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).slice(0,
 function card(a){
   const c=SC[a.sec],f=lead(a);
   const p=f?`<div class="pic">${pic(f,1)}<span class="pg">${tr('P.','Pág.')} ${a.pg}</span></div>`:`<div class="pic no" style="--c:${c}" data-l="${esc(initial(a))}"><span class="pg">${tr('P.','Pág.')} ${a.pg}</span></div>`;
-  return `<a class="card rv" href="#${a.id}">${p}<div class="tx"><h3>${esc(lang==='es'&&a.title_es?a.title_es:a.title)}</h3><p>${esc(a.author)}</p></div></a>`;
+  return `<a class="card rv" href="#${a.id}">${p}<div class="tx"><h3>${esc(lang==='es'&&a.title_es?a.title_es:a.title)}</h3><p>${sig(a.author)}</p>${jt(a.author)}</div></a>`;
 }
 function sections(list){
   const secs=[...new Set(A.map(a=>a.sec))];
@@ -542,10 +616,14 @@ function sections(list){
 }
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let PROG=LS('trellis-prog',{}),BMS=LS('trellis-bm',[]),FZ=LS('trellis-fz',1),progT;
+let SIG={};
+function byline(n){const w=(W||[]).find(w=>w.author===n);return `<div class="bl">${w&&w.photo?`<span class="bav"><img class="${w.fit||''}" src="${esc(w.photo)}" alt=""></span>`:''}<div><p class="by">${sig(n)}</p>${jt(n)}</div></div>`}
+function jt(n){const w=(typeof W!=='undefined'&&W||[]).find(w=>w.author===n);return w&&w.title?`<span class="jt">${esc(w.title).replace(/^(Executive Pastor) (of .+)$/,'$1<br>$2')}</span>`:''}
+function sig(n,k){const g=SIG[n];if(!g)return esc(n);return `<span class="sig" role="img" aria-label="${esc(n)}" style="--w:${g.w};--h:${g.h};--u:url('${g.f}');--x:${/^Pastor (Brad Clarkson|Jason Wilson)$/.test(n)?1.22:1}"></span>`}
 const ES=()=>lang==='es',tr=(e,x)=>ES()?x:e;
 const SECES={'Campuses and congregations':'Campus y congregaciones','Care and worship':'Cuidado y adoración','Every generation':'Cada generación','Neighborhoods and nations':'Vecindarios y naciones','Prayer, hope and fellowship':'Oración, esperanza y comunión','The Fruit of Our Vision':'El fruto de nuestra visión'};
 const secL=s=>ES()&&SECES[s]?SECES[s]:s;
-const BUILD='261215.2327';
+const BUILD='261216.0020';
 const foot=()=>`<footer class="foot"><a href="#cover" aria-label="${tr('Back to the home page','Volver al inicio')}"><b>Steele Creek Church</b><p>${tr('The Trellis · Issue 05 · December 2026','The Trellis · Número 05 · Diciembre de 2026')}</p></a></footer>`;
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
 
@@ -562,12 +640,12 @@ function cover(){
    <div class="ctx">
    <h1 class="mast"><img class="tl-l" src="trellis-logo.png" alt="The Trellis" width="1519" height="525"><img class="tl-d" src="trellis-logo-cream.png" alt="The Trellis" width="1519" height="525"></h1>
    <p class="mtag"><span>${tr('Changing seasons, unchanging God','Las estaciones cambian, Dios no cambia')}</span></p>
-   <p class="mdate">${tr('December 2026 - Issue 05','Diciembre de 2026 - Número 05')}<span>|</span>${tr('5th anniversary edition','Edición del 5.º aniversario')}</p>
+   <p class="mdate">${tr('December 2026 - Issue 05','Diciembre de 2026 - Número 05')}<br>${tr('5th anniversary edition','Edición del 5.º aniversario')}</p>
    <blockquote class="verse">${tr('“There is a time for everything, and a season for every activity under the heavens.”<cite>Ecclesiastes 3:1</cite>','“Para todas las cosas hay sazón, y todo lo que se quiere debajo del cielo tiene su tiempo.”<cite>Eclesiastés 3:1 (RV 1909)</cite>')}</blockquote>
    <div class="btns"><a class="btn f arrow" href="#${A[0].id}">${tr('Start reading','Comenzar a leer')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a><a class="btn rect" href="#contents">${tr('Articles','Artículos')}</a></div>
    </div></div></section>
   <section class="stats"><h2 class="bynum">${tr('By the Numbers','En cifras')}</h2><div class="wrap">${stats.map(s=>{const p=s[3]!==undefined?s[3]:'';return `<div class="stat rv"><b data-n="${s[0]}" data-p="${p}" data-s="${s[1]}">${p}0${s[1]}</b><span>${s[2]}</span></div>`}).join('')}<p class="bynote"><a href="#annual-report">${tr('Read the Annual Report ›','Leer el informe anual ›')}</a></p></div></section>
-  <section class="wrap"><div class="wgrid"><a class="wtile ftile rv" href="#facts"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="grapes"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.4V3.6c0-.9.5-1.6 1.3-2"/><path d="M12.6 4.2c1.3-1.7 3.6-2.1 5.4-1.2-.7 2-2.8 3.1-4.9 2.7"/></g><g fill="currentColor" stroke="var(--bg)" stroke-width=".9"><circle cx="9" cy="8.8" r="2.4"/><circle cx="15" cy="8.8" r="2.4"/><circle cx="6.6" cy="12.6" r="2.2"/><circle cx="17.4" cy="12.6" r="2.2"/><circle cx="12" cy="11.8" r="2.4"/><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></g></svg></span><span class="wt"><b>${tr('Trellis Tidbits','Curiosidades de The Trellis')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="#writers"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span><span class="wt"><small>${tr('Meet the people behind this issue','Conozca a quienes hicieron este número')}</small><b>${tr('The Writers','Los escritores')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="The-Trellis-December-2026.pdf" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdf"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span class="wt"><small>${tr('The full magazine · 47 single pages','La revista completa · 47 páginas')}</small><b>${tr('Download The Trellis','Descargar The Trellis')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></div></section>
+  <section class="wrap"><div class="wgrid"><a class="wtile ftile rv" href="#facts"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="grapes"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6.4V3.6c0-.9.5-1.6 1.3-2"/><path d="M12.6 4.2c1.3-1.7 3.6-2.1 5.4-1.2-.7 2-2.8 3.1-4.9 2.7"/></g><g fill="currentColor" stroke="var(--bg)" stroke-width=".9"><circle cx="9" cy="8.8" r="2.4"/><circle cx="15" cy="8.8" r="2.4"/><circle cx="6.6" cy="12.6" r="2.2"/><circle cx="17.4" cy="12.6" r="2.2"/><circle cx="12" cy="11.8" r="2.4"/><circle cx="9.3" cy="15.6" r="2.3"/><circle cx="14.7" cy="15.6" r="2.3"/><circle cx="12" cy="19.5" r="2.3"/></g></svg></span><span class="wt"><b>${tr('Trellis<br>Tidbits','Curiosidades<br>de The Trellis')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="#writers"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span><span class="wt"><small>${tr('Meet the people behind this issue','Conozca a quienes hicieron este número')}</small><b>${tr('The<br>Writers','Los<br>escritores')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="wtile rv" href="The-Trellis-December-2026.pdf" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" class="pdf"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span><span class="wt"><small>${tr('The full magazine · 47 single pages','La revista completa · 47 páginas')}</small><b>${tr('Download<br>The Trellis','Descargar<br>The Trellis')}</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a></div></section>
   ${foot().replace('</a></footer>',`<span class="bstamp" aria-hidden="true">${BUILD}</span></a></footer>`)}`;
 }
 const FACTS=[
@@ -678,7 +756,7 @@ function factsPage(){
   const art=id=>A.find(a=>a.id===id);
   const link=id=>{const a=art(id);return a?`<a class="fsrc" href="#${id}">${esc(a.title)} · p. ${a.pg} ›</a>`:''};
   const num=(n,p,s)=>`<b class="fnum" data-n="${n}" data-p="${p}" data-s="${s}">${p}0${s}</b>`;
-  const sec=(f,k)=>`<section class="fsec rv" style="--d:${k%2}"><div class="fhead"><h2>${esc(f.t)}</h2>${f.a?`<p>${esc(f.by)} ${link(f.a)}</p>`:''}</div>
+  const sec=(f,k)=>`<section class="fsec rv" style="--d:${k%2}"><div class="fhead"><h2>${esc(f.t)}</h2>${f.a?`<p>${sig(f.by)} ${link(f.a)}</p>`:''}</div>
    ${f.money?`<div class="fmoney"><small>Total income, Sept 2025 to Aug 2026</small>${num(f.money,'$','')}</div><div class="fbars">${f.bars.map(b=>`<div class="fb"><span>${esc(b[0])}</span><div class="bar"><i data-w="${b[1]*2}"></i></div><em>${b[1]}%</em></div>`).join('')}</div>`:''}
    ${f.stats?`<div class="fstats">${f.stats.map(x=>`<div class="fst">${num(x[0],x[1],x[2])}<span>${esc(x[3])}</span></div>`).join('')}</div>`:''}
    ${f.camp?`<div class="fcamps">${f.camp.map((c,i)=>`<a class="fcamp" href="#${c[2]}"><span class="cn">${i+1}</span><b>${esc(c[0])}</b><small>${esc(c[1])}</small><p>${esc(c[3])}</p></a>`).join('')}</div>`:''}
@@ -699,7 +777,7 @@ function writersPage(){
 }
 function photos(){
   const P=allPics();
-  const groups=[COV,...A].filter(a=>a.img.length).map(a=>`<section class="pgrp"><div class="ph"><h2>${esc(tl(a))}</h2><p>${esc(a.id==='cover'?tr('Issue 05','Número 05'):a.author)} · ${a.img.length} ${a.img.length>1?tr('photos','fotos'):tr('photo','foto')}</p><a class="phlink" href="#${a.id}">${a.id==='cover'?tr('Back to the cover','Volver a la portada'):tr('Read the article','Leer el artículo')} ›</a></div><div class="masonry">${P.filter(p=>p.a===a).map(p=>`<button class="rv" data-all="${p.k}" aria-label="${tr('View photo full size','Ver la foto en tamaño completo')}">${pic(p.f)}<span class="cap">${esc(capOf(a))}</span></button>`).join('')}</div></section>`).join('');
+  const groups=[COV,...A].filter(a=>a.img.length).map(a=>`<section class="pgrp"><div class="ph"><h2>${esc(tl(a))}</h2><p>${a.id==='cover'?esc(tr('Issue 05','Número 05')):sig(a.author)} · ${a.img.length} ${a.img.length>1?tr('photos','fotos'):tr('photo','foto')}</p><a class="phlink" href="#${a.id}">${a.id==='cover'?tr('Back to the cover','Volver a la portada'):tr('Read the article','Leer el artículo')} ›</a></div><div class="masonry">${P.filter(p=>p.a===a).map(p=>`<button class="rv" data-all="${p.k}" aria-label="${tr('View photo full size','Ver la foto en tamaño completo')}">${pic(p.f)}<span class="cap">${esc(capOf(a))}</span></button>`).join('')}</div></section>`).join('');
   view.innerHTML=`<section class="wrap" style="padding-top:36px"><h1 class="vt">${tr('Photos','Fotos')}</h1><p style="margin:6px 0 0;color:var(--mute)">${tr(`All ${P.length} photos from this issue, grouped by story. Tap any photo to see it full size.`,`Las ${P.length} fotos de este número, agrupadas por artículo. Toque cualquier foto para verla en tamaño completo.`)}</p>${groups}</section>${foot()}`;
   gal=P.map(p=>im(p.f));galInfo=P.map(p=>p.a);view.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>openLb(+b.dataset.all));
 }
@@ -746,11 +824,13 @@ function bodyHTML(a,blocks,L){
   const ps=blocks.map((b,i)=>[b,i]).filter(([b])=>b.t==='p').map(([,i])=>i);
   const q=L?a.quote_es:a.quote,ex=L?a.extra_es:(a.extra&&a.extra.q);
   const qAt=q?ps[Math.floor(ps.length*.45)]:-1;
-  const fAt=a.img.length>1?ps[Math.max(1,Math.floor(ps.length*.22))]:-1;
+  const FG=(L&&a.figs_es?a.figs_es:a.figs)||[],fAt=-1,fmap={};FG.forEach(([s,f])=>(fmap[s]=fmap[s]||[]).push(f));
+  const figs=k=>{const g=fmap[k];if(!g)return'';return `<div class="ifig rv n${Math.min(g.length,3)}">${g.map(f=>`<button data-gi="${a.img.indexOf(f)}" aria-label="${L?'Ver la foto en tamaño completo':'View photo full size'}">${pic(f)}</button>`).join('')}</div>`};
   const eAt=ex?ps[Math.floor(ps.length*.8)]:-1;
   let h='',ul=[];
   const flushUl=()=>{if(ul.length){h+=`<ul>${ul.join('')}</ul>`;ul=[]}};
   blocks.forEach((b,i)=>{
+    if(fmap[i]){flushUl();h+=figs(i)}
     if(b.t==='li'){ul.push(li(b.x,i));return}
     flushUl();
     if(b.t==='p')h+=`<p data-b="${i}" class="np">${nums(esc(b.x))}</p>`;
@@ -760,7 +840,7 @@ function bodyHTML(a,blocks,L){
     if(i===qAt)h+=`<blockquote class="pq rv">${esc(q)}${a.cite?`<cite>${esc(a.cite)}</cite>`:''}</blockquote>`;
     if(i===eAt)h+=`<blockquote class="pq rv">${esc(ex)}<cite>${esc(a.extra.c)}</cite></blockquote>`;
   });
-  flushUl();return h;
+  flushUl();Object.keys(fmap).filter(k=>+k>=blocks.length).forEach(k=>h+=figs(k));return h;
 }
 const blocksOf=a=>lang==='es'&&a.blocks_es?a.blocks_es:a.blocks;
 function media(a,L){if(!a.media)return'';return`<section class="wrap media" aria-label="${L?'Video y enlaces':'Video and links'}"><p class="mk">${L?'Más allá de la página':'Beyond the page'}</p>${a.media.map(m=>m.t==='vimeo'?`<figure class="vid"><button class="vbox vposter" data-vid="${m.id}" aria-label="${L?'Reproducir video':'Play video'}: ${esc(L?m.es:m.en)}"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">${esc(L?m.es:m.en)}</span><span class="vk">${L?'Toque para ver el video':'Tap to watch the video'}</span></button><figcaption><a href="${m.u}" target="_blank" rel="noopener">${L?'Ver en Vimeo':'Watch on Vimeo'} ›</a></figcaption></figure>`:`<a class="mlink" href="${m.u}" target="_blank" rel="noopener"><span>${esc(L?m.es:m.en)}</span><b>›</b></a>`).join('')}</section>`}
@@ -771,10 +851,10 @@ function article(a){
   gal=a.img.map(f=>im(f));galInfo=a.img.map(()=>a);
   const f=lead(a);
   const hero=f?`<div class="arch">${pic(f,0,0)}</div>`:`<div class="arch no" data-l="${esc(initial(a))}"></div>`;
-  const rest=a.img.slice(a.img.length>1?2:1);
+  const placed=new Set((a.figs||[]).map(x=>x[1])),rest=a.img.filter(f=>f!==lead(a)&&!placed.has(f));
   const nav=(x,cls,lbl)=>{if(!x)return'<span></span>';const g=lead(x);return `<a class="${cls}" href="#${x.id}" style="--c:${SC[x.sec]}">${g?pic(g,1):'<span class="sw"></span>'}<span><small>${lbl}</small><b>${esc(lang==='es'&&x.title_es?x.title_es:x.title)}</b></span><span class="arr">${cls==='pv'?'‹':'›'}</span></a>`};
   view.innerHTML=`<article style="--c:${c}">
-   <header class="ah"><div class="wrap"><div class="txt"><div class="kick">${esc(secL(a.sec))}</div><h1 data-b="-1">${esc(title)}</h1>${sub?`<p class="sub">${esc(sub)}</p>`:''}<p class="by">${esc(a.author)}</p><div class="pg">${L?'Página':'Page'} ${a.pg}</div>
+   <header class="ah"><div class="wrap"><div class="txt"><div class="kick">${esc(secL(a.sec))}</div><h1 data-b="-1">${esc(title)}</h1>${sub?`<p class="sub">${esc(sub)}</p>`:''}${byline(a.author)}<div class="pg">${L?'Página':'Page'} ${a.pg}</div>
    <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="${!L}">English</button><button data-lang="es" aria-pressed="${L}">Español</button><button class="lis" id="aListen" aria-label="Listen to this article">${EAR}<span>${L?'Escuchar':'Listen'}</span></button><button class="lis bmk" id="aBm" aria-pressed="${BMS.includes(a.id)}" aria-label="${BMS.includes(a.id)?(L?'Quitar de artículos guardados':'Remove from saved articles'):(L?'Guardar este artículo':'Save this article')}" title="${L?'Guardar':'Save'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17L12 16.6 6.5 20.5z"/></svg></button></div></div>${hero}</div></header>
    <div class="body">${bodyHTML(a,L?a.blocks_es:a.blocks,L)}</div>
    ${rest.length?`<section class="gal"><h2>${a.special?'Fruit across the campuses':'From the story'}</h2><div class="strip" id="strip">${rest.map(f=>`<button data-gi="${a.img.indexOf(f)}" aria-label="View photo larger"><img loading="lazy" src="${im(f)}" alt=""></button>`).join('')}</div>${rest.length>2?'<div class="gnav"><button class="rb" id="sp" aria-label="Scroll photos left">‹</button><button class="rb" id="sn" aria-label="Scroll photos right">›</button></div>':''}</section>`:''}
@@ -818,7 +898,7 @@ const P={on:false,a:null,q:[],k:0,rate:1,
   ui(){$('#pPlay').innerHTML=this.on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
     $('#pPlay').setAttribute('aria-label',this.on?'Pause':'Play');
     const a=this.a||cur||A[0];$('#pNow').textContent=a?(lang==='es'&&a.title_es?a.title_es:a.title):'';
-    $('#pBy').textContent=a?a.author:'';$('#pBar').style.width=this.q.length?(this.k/this.q.length*100)+'%':'0';
+    $('#pBy').innerHTML=a?sig(a.author):'';$('#pBar').style.width=this.q.length?(this.k/this.q.length*100)+'%':'0';
     $('#nEar').classList.toggle('live',this.on)}
 };
 function syncLangBtns(){[['#vDesk','Desktop','Escritorio'],['#vMob','Mobile','Móvil'],['#nHome','Home','Inicio'],['#nCon','Articles','Artículos'],,['#nPh','Photos','Fotos']].forEach(([q,e,x])=>{const el=document.querySelector(q+' span');if(el)el.textContent=tr(e,x)});const lc=$('#lc');if(lc)lc.textContent=lang.toUpperCase();document.querySelectorAll('#pLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
@@ -915,7 +995,7 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')location.hash=i>0?A[i-1].id:'cover';
 });
 const j=u=>fetch(u).then(r=>r.json());
-Promise.all([j('articles.json'),j('writers.json').catch(()=>[]),j('focus.json').catch(()=>({}))]).then(([d,w,f])=>{A=d;W=w;F=f;
+Promise.all([j('articles.json'),j('writers.json').catch(()=>[]),j('focus.json').catch(()=>({})),j('sig/index.json').catch(()=>({}))]).then(([d,w,f,g])=>{A=d;W=w;F=f;SIG=g;
   try{const l=localStorage.getItem('trellis-lang');if(l==='es'){lang='es';document.documentElement.lang='es';syncLangBtns()}}catch(e){}
   fillJump();
   /* reading progress, bookmarks, text size */
