@@ -15,6 +15,7 @@
 <meta name="twitter:title" content="The Trellis">
 <meta name="twitter:description" content="Changing seasons, unchanging God">
 <meta name="twitter:image" content="https://steelecreekchurch-trellis.netlify.app/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="The Trellis">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
@@ -726,7 +727,7 @@ function byline(n){const w=(W||[]).find(w=>w.author===n);return `<div class="bl"
 function jt(n){const w=(typeof W!=='undefined'&&W||[]).find(w=>w.author===n);return w&&w.title?`<span class="jt">${esc(w.title).replace(/^(Executive Pastor) (of .+)$/,'$1<br>$2')}</span>`:''}
 function sig(n,k){const g=SIG[n];if(!g)return esc(n);return `<span class="sig" role="img" aria-label="${esc(n)}" style="--w:${g.w};--h:${g.h};--u:url('${g.f}');--x:${/^Pastor (Brad Clarkson|Jason Wilson)$/.test(n)?1.22:1}"></span>`}
 const secL=s=>s;
-const BUILD='261222.1919';
+const BUILD='261222.2010';
 const foot=()=>`<footer class="foot"><a href="#cover" aria-label="Back to the home page"><b>Steele Creek Church</b><p>The Trellis · December 2026 · 5th Anniversary Edition</p></a></footer>`;
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
 
